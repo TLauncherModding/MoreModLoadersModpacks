@@ -1,0 +1,19 @@
+rootProject.name = 'example-mod'
+
+def localTlLoom = providers.gradleProperty('tl-loom-build').getOrNull()
+if (localTlLoom != null) {
+    includeBuild(localTlLoom) {
+        dependencySubstitution {
+            substitute module('com.asbestosstar:tl-loom') using project(':')
+        }
+    }
+}
+
+def localTlModLoader = providers.gradleProperty('tlmodloader-build').getOrNull()
+if (localTlModLoader != null) {
+    includeBuild(localTlModLoader) {
+        dependencySubstitution {
+            substitute module('com.asbestosstar:tlmodloader') using project(':')
+        }
+    }
+}
