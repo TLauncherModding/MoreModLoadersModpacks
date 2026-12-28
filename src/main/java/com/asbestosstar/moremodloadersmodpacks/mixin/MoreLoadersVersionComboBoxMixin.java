@@ -15,6 +15,7 @@ import com.asbestosstar.moremodloadersmodpacks.rift.RiftVersions;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -38,6 +39,7 @@ import org.tlauncher.tlauncher.managers.VersionManager;
 import org.tlauncher.tlauncher.rmo.TLauncher;
 import org.tlauncher.tlauncher.ui.login.LoginException;
 import org.tlauncher.tlauncher.ui.login.VersionComboBox;
+import org.tlauncher.tlauncher.ui.swing.SimpleComboBoxModel;
 import org.tlauncher.util.MinecraftUtil;
 import org.tlauncher.util.U;
 
@@ -46,9 +48,13 @@ public abstract class MoreLoadersVersionComboBoxMixin {
     @Shadow public abstract VersionSyncInfo getVersion();
     @Shadow public abstract VersionManager getManager();
     @Shadow private volatile String selectedVersion;
+    @Shadow @org.spongepowered.asm.mixin.Final private SimpleComboBoxModel<VersionSyncInfo> model;
 
     @Unique private final AtomicLong moreloaders$generation = new AtomicLong();
     @Unique private volatile VersionSyncInfo moreloaders$installed;
+    @Unique private Runnable moreloaders$pendingCatalog;
+    @Unique private boolean moreloaders$watchingPopup;
+    @Unique private Object moreloaders$lastAutomaticSelection;
 
     @Redirect(method = "updateList", at = @At(value = "INVOKE", target = "Ljavax/swing/SwingUtilities;invokeLater(Ljava/lang/Runnable;)V"))
     private void moreloaders$discover(Runnable update, List<VersionSyncInfo> versions, String select) {
@@ -56,88 +62,163 @@ public abstract class MoreLoadersVersionComboBoxMixin {
         SwingUtilities.invokeLater(() -> {
             if (generation != moreloaders$generation.get()) return;
             String requested = select == null ? selectedVersion : select;
-            update.run();
-            var combo = (VersionComboBox) (Object) this;
-            if (versions == null) return;
-            var vanilla = NilLoaderProfiles.catalog(getManager().getVersions(null, false));
-            var games = new HashSet<>(vanilla);
-            games.add("1.21.11");
-            var rows = new ExtraVersionRows<>(combo, VersionSyncInfo::getID, row -> moreloaders$group(row, games),
-                    row -> row == null || row == VersionComboBox.MANAGE || row == VersionComboBox.LOADING
-                            || row == VersionComboBox.EMPTY || row instanceof LatestVersionSyncInfo, vanilla);
-            rows.groupInstalled();
-            // Use the visible base release and its timestamp for the synthetic alternate row.
-            if (vanilla.contains("1.21.11")) {
-                versions.stream().filter(row -> "1.21.11".equals(row.getID())).findFirst().ifPresent(base -> {
-                    var json = new JsonObject();
-                    json.addProperty("id", OsirusProfiles.UNOBFUSCATED);
-                    var gson = new Gson();
-                    var baseVersion = base.getLatestVersion();
-                    var releaseType = baseVersion.getReleaseType();
-                    json.add("type", gson.toJsonTree(releaseType == null
-                            ? net.minecraft.launcher.versions.ReleaseType.RELEASE : releaseType));
-                    var releaseTime = baseVersion.getReleaseTime();
-                    json.addProperty("releaseTime", releaseTime == null ? "2025-12-09T00:00:00Z" : releaseTime.toInstant().toString());
-                    moreloaders$add(rows, gson.fromJson(json, CompleteVersion.class), requested);
-                });
-            }
-            if (!moreloaders$visible()) return;
-            var catalog = versions.stream().map(VersionSyncInfo::getID).toList();
-            for (String game : RiftVersions.availableMinecraftVersions(catalog)) {
-                moreloaders$add(rows, moreloaders$descriptor(RiftVersions.sharedVersionId(game)), requested);
-            }
-            if (catalog.stream().anyMatch(M3LProfiles::supportsMinecraft)) {
-                moreloaders$add(rows, moreloaders$descriptor(M3LProfiles.SHARED_ID), requested);
-            }
-            for (String game : OsirusProfiles.catalog(vanilla)) {
-                moreloaders$add(rows, moreloaders$descriptor(OsirusProfiles.PREFIX + game), requested);
-            }
-            for (String game : vanilla) {
-                if (WLoaderProfiles.supportsMinecraft(game)) {
-                    moreloaders$add(rows, moreloaders$descriptor(WLoaderProfiles.sharedVersionId(game)), requested);
+            if (versions == null) {
+                // Keep the current catalog usable during background refreshes.
+                if (model.getSize() == 0) {
+                    update.run();
+                    selectedVersion = requested;
                 }
+                return;
             }
-            for (var loader : LegacyRecipes.Loader.values()) {
-                for (String game : LegacyRecipes.games(loader, vanilla)) {
-                    moreloaders$add(rows, moreloaders$descriptor(LegacyRecipes.sharedId(loader, game)), requested);
-                }
-            }
-            for (String game : vanilla) {
-                moreloaders$add(rows, moreloaders$descriptor(NilLoaderProfiles.sharedVersionId(game)), requested);
-            }
-            Object initialSelection = combo.getSelectedItem();
-            CompletableFuture.runAsync(() -> {
-                try {
-                    var supported = PlexusProfiles.catalog(MinecraftUtil.buildWorkingPath()).games();
-                    SwingUtilities.invokeLater(() -> {
-                        if (generation != moreloaders$generation.get() || !moreloaders$visible()) return;
-                        for (String game : vanilla) {
-                            if (!supported.contains(game)) continue;
-                            moreloaders$add(rows, moreloaders$descriptor(PlexusProfiles.PREFIX + game),
-                                    combo.getSelectedItem() == initialSelection ? requested : null);
-                        }
+            var initialSelection = model.getSelectedItem();
+            moreloaders$lastAutomaticSelection = initialSelection;
+            boolean visible = moreloaders$visible();
+            CompletableFuture.runAsync(() -> moreloaders$prepare(generation, versions, requested, initialSelection, visible))
+                    .exceptionally(error -> {
+                        U.log("Could not prepare Versions catalog", error);
+                        return null;
                     });
-                } catch (IOException | RuntimeException e) {
-                    U.log("Could not list Plexus releases", e);
-                }
-            });
-            var ids = catalog.stream().filter(FeatureCreepVersions::supportsMinecraft).toList();
-            if (ids.isEmpty()) return;
-            CompletableFuture.runAsync(() -> {
-                try {
-                    var additions = FeatureCreepProfiles.availableMinecraftVersions(ids);
-                    SwingUtilities.invokeLater(() -> {
-                        if (generation != moreloaders$generation.get() || !moreloaders$visible()) return;
-                        for (String game : additions) {
-                            moreloaders$add(rows, moreloaders$descriptor(FeatureCreepProfiles.sharedVersionId(game)),
-                                    combo.getSelectedItem() == initialSelection ? requested : null);
-                        }
-                    });
-                } catch (IOException e) {
-                    U.log("Could not list FeatureCreep releases", e);
-                }
-            });
         });
+    }
+
+    @Unique
+    private void moreloaders$prepare(long generation, List<VersionSyncInfo> versions,
+            String requested, Object initialSelection, boolean visible) {
+        if (generation != moreloaders$generation.get()) return;
+        var vanilla = NilLoaderProfiles.catalog(getManager().getVersions(null, false));
+        var games = new HashSet<>(vanilla);
+        games.add("1.21.11");
+        var rows = new ExtraVersionRows<VersionSyncInfo>(VersionSyncInfo::getID, row -> moreloaders$group(row, games),
+                row -> row == null || row == VersionComboBox.MANAGE || row == VersionComboBox.LOADING
+                        || row == VersionComboBox.EMPTY || row instanceof LatestVersionSyncInfo, vanilla);
+        var stock = new ArrayList<VersionSyncInfo>(versions.size() + 1);
+        stock.add(VersionComboBox.MANAGE);
+        stock.addAll(versions);
+        if (versions.isEmpty()) stock.add(VersionComboBox.EMPTY);
+        var additions = new ArrayList<VersionSyncInfo>();
+        // Use the visible base release and its timestamp for the synthetic alternate row.
+        if (vanilla.contains("1.21.11")) {
+            versions.stream().filter(row -> "1.21.11".equals(row.getID())).findFirst().ifPresent(base -> {
+                var json = new JsonObject();
+                json.addProperty("id", OsirusProfiles.UNOBFUSCATED);
+                var gson = new Gson();
+                var baseVersion = base.getLatestVersion();
+                var releaseType = baseVersion.getReleaseType();
+                json.add("type", gson.toJsonTree(releaseType == null
+                        ? net.minecraft.launcher.versions.ReleaseType.RELEASE : releaseType));
+                var releaseTime = baseVersion.getReleaseTime();
+                json.addProperty("releaseTime", releaseTime == null ? "2025-12-09T00:00:00Z" : releaseTime.toInstant().toString());
+                moreloaders$add(additions, gson.fromJson(json, CompleteVersion.class));
+            });
+        }
+        if (!visible) {
+            moreloaders$queueCatalog(generation, rows.merge(stock, additions, stock.get(1), requested), initialSelection);
+            return;
+        }
+        var catalog = versions.stream().map(VersionSyncInfo::getID).toList();
+        for (String game : RiftVersions.availableMinecraftVersions(catalog)) {
+            moreloaders$add(additions, moreloaders$descriptor(RiftVersions.sharedVersionId(game)));
+        }
+        if (catalog.stream().anyMatch(M3LProfiles::supportsMinecraft)) {
+            moreloaders$add(additions, moreloaders$descriptor(M3LProfiles.SHARED_ID));
+        }
+        for (String game : OsirusProfiles.catalog(vanilla)) {
+            moreloaders$add(additions, moreloaders$descriptor(OsirusProfiles.PREFIX + game));
+        }
+        for (String game : vanilla) {
+            if (WLoaderProfiles.supportsMinecraft(game)) {
+                moreloaders$add(additions, moreloaders$descriptor(WLoaderProfiles.sharedVersionId(game)));
+            }
+        }
+        for (var loader : LegacyRecipes.Loader.values()) {
+            for (String game : LegacyRecipes.games(loader, vanilla)) {
+                moreloaders$add(additions, moreloaders$descriptor(LegacyRecipes.sharedId(loader, game)));
+            }
+        }
+        for (String game : vanilla) {
+            moreloaders$add(additions, moreloaders$descriptor(NilLoaderProfiles.sharedVersionId(game)));
+        }
+        moreloaders$queueCatalog(generation, rows.merge(stock, additions, stock.get(1), requested), initialSelection);
+        var plexus = CompletableFuture.supplyAsync(() -> {
+            var discovered = new ArrayList<VersionSyncInfo>();
+            try {
+                var supported = new HashSet<>(PlexusProfiles.catalog(MinecraftUtil.buildWorkingPath()).games());
+                for (String game : vanilla) {
+                    if (supported.contains(game)) moreloaders$add(discovered, moreloaders$descriptor(PlexusProfiles.PREFIX + game));
+                }
+            } catch (IOException | RuntimeException e) {
+                U.log("Could not list Plexus releases", e);
+            }
+            return discovered;
+        });
+        var ids = catalog.stream().filter(FeatureCreepVersions::supportsMinecraft).toList();
+        var featureCreep = CompletableFuture.supplyAsync(() -> {
+            var discovered = new ArrayList<VersionSyncInfo>();
+            if (ids.isEmpty()) return discovered;
+            try {
+                for (String game : FeatureCreepProfiles.availableMinecraftVersions(ids)) {
+                    moreloaders$add(discovered, moreloaders$descriptor(FeatureCreepProfiles.sharedVersionId(game)));
+                }
+            } catch (IOException | RuntimeException e) {
+                U.log("Could not list FeatureCreep releases", e);
+            }
+            return discovered;
+        });
+        plexus.thenCombine(featureCreep, (plexusRows, featureCreepRows) -> {
+            if (generation == moreloaders$generation.get() && (!plexusRows.isEmpty() || !featureCreepRows.isEmpty())) {
+                var all = new ArrayList<>(additions);
+                all.addAll(plexusRows);
+                all.addAll(featureCreepRows);
+                moreloaders$queueCatalog(generation, rows.merge(stock, all, stock.get(1), requested), initialSelection);
+            }
+            return null;
+        });
+    }
+
+    @Unique
+    private void moreloaders$queueCatalog(long generation, ExtraVersionRows.Batch<VersionSyncInfo> batch,
+            Object initialSelection) {
+        SwingUtilities.invokeLater(() -> {
+            if (generation != moreloaders$generation.get()) return;
+            var combo = (VersionComboBox) (Object) this;
+            if (!moreloaders$watchingPopup) {
+                com.asbestosstar.moremodloadersmodpacks.ui.PopupCloseListener.install(combo, this::moreloaders$flushCatalog);
+                moreloaders$watchingPopup = true;
+            }
+            moreloaders$pendingCatalog = () -> {
+                if (generation != moreloaders$generation.get()) return;
+                Object current = model.getSelectedItem();
+                boolean changed = current != initialSelection && current != moreloaders$lastAutomaticSelection;
+                VersionSyncInfo selection = batch.selection();
+                if (changed && current instanceof VersionSyncInfo selected) {
+                    for (VersionSyncInfo row : batch.rows()) {
+                        if (row == selected || (!(row instanceof LatestVersionSyncInfo)
+                                && java.util.Objects.equals(row.getID(), selected.getID()))) {
+                            selection = row;
+                            break;
+                        }
+                    }
+                }
+                moreloaders$publish(new ExtraVersionRows.Batch<>(batch.rows(), selection));
+                if (!changed) moreloaders$lastAutomaticSelection = model.getSelectedItem();
+            };
+            moreloaders$flushCatalog();
+        });
+    }
+
+    @Unique
+    private void moreloaders$flushCatalog() {
+        if (moreloaders$pendingCatalog == null || ((VersionComboBox) (Object) this).isPopupVisible()) return;
+        Runnable update = moreloaders$pendingCatalog;
+        moreloaders$pendingCatalog = null;
+        update.run();
+    }
+
+    @Unique
+    private void moreloaders$publish(ExtraVersionRows.Batch<VersionSyncInfo> batch) {
+        model.removeAllElements();
+        model.addElements(batch.rows());
+        model.setSelectedItem(batch.selection());
     }
 
     @Unique
@@ -163,8 +244,8 @@ public abstract class MoreLoadersVersionComboBoxMixin {
     }
 
     @Unique
-    private static void moreloaders$add(ExtraVersionRows<VersionSyncInfo> rows, CompleteVersion descriptor, String requested) {
-        rows.add(new VersionSyncInfo(null, descriptor), requested);
+    private static void moreloaders$add(List<VersionSyncInfo> rows, CompleteVersion descriptor) {
+        rows.add(new VersionSyncInfo(null, descriptor));
     }
 
     @Unique

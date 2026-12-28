@@ -1,9 +1,8 @@
 # VibeSolaris Plan
-title: Repair TL Mods labels and the unobfuscated version profile
-revision: 53
+title: Keep Versions catalog work off the Swing UI thread
+revision: 77
 state: accepted
 
 tasks:
-1|0|-|running|Fix selected and popup labels for custom loaders and show the resolved FeatureCreep build
-2|0|-|completed|Set launcher-compatible subtype metadata and migrate matching unobfuscated profiles already on disk
-3|0|1,2|planned|Run offline regressions and verify mixin transformation
+1|0|-|running|Move catalog preparation to background workers and defer updates while the dropdown is open
+2|0|1|planned|Run dropdown regressions and verify launcher mixin transformation
