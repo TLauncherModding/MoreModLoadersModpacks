@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.asbestosstar.moremodloadersmodpacks.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LegacyClientMixin",
+    "NilLoaderMinecraftLauncherMixin",
+    "MoreLoadersVersionComboBoxMixin",
+    "MoreLoadersVersionLabelMixin",
+    "MoreLoadersModpackCreationMixin",
+    "MoreLoadersModpackManagerMixin",
+    "MoreLoadersLoaderRendererMixin",
+    "MoreLoadersLoaderUIMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

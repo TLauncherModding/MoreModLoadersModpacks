@@ -40,9 +40,88 @@ if (!providers.gradleProperty('tlmodloader-build').isPresent()) {
     }
 }
 
-group = 'com.asbestosstar.examplemod'
+group = 'com.asbestosstar.moremodloadersmodpacks'
 version = '1.0.0'
 
 tasks.withType(JavaCompile).configureEach {
     options.release = 21
+}
+
+tasks.register('testFeatureCreepVersions', JavaExec) {
+    group = 'verification'
+    description = 'Checks the offline FeatureCreep ESR and Minecraft compatibility policy.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.asbestosstar.moremodloadersmodpacks.featurecreep.FeatureCreepVersionsTest'
+}
+dependencies {
+    testImplementation 'com.google.code.gson:gson:2.13.2'
+}
+
+tasks.register('testRiftProfiles', JavaExec) {
+    group = 'verification'
+    description = 'Checks pinned Rift versions and native launch profiles without network access.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.asbestosstar.moremodloadersmodpacks.rift.RiftProfilesTest'
+}
+
+tasks.register('testNilLoaderRuntime', JavaExec) {
+    group = 'verification'
+    description = 'Checks NilLoader agent arguments, release metadata, and offline cache behavior.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.asbestosstar.moremodloadersmodpacks.nilloader.NilLoaderRuntimeTest'
+}
+
+tasks.register('testM3LProfiles', JavaExec) {
+    group = 'verification'
+    description = 'Checks the pinned M3L launch profile without network access.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.asbestosstar.moremodloadersmodpacks.m3l.M3LProfilesTest'
+}
+
+tasks.register('testPlexusProfiles', JavaExec) {
+    group = 'verification'
+    description = 'Checks that Plexus rejects invalid versions and preserves unmanaged profiles without network access.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.asbestosstar.moremodloadersmodpacks.plexus.PlexusProfilesTest'
+}
+
+tasks.register('testOsirusProfiles', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.asbestosstar.moremodloadersmodpacks.osirus.OsirusProfilesTest'
+}
+
+tasks.register('testWLoaderRuntime', JavaExec) {
+    group = 'verification'
+    description = 'Checks W Mod Loader compatibility, vanilla profiles, and offline agent verification.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.asbestosstar.moremodloadersmodpacks.wloader.WLoaderRuntimeTest'
+}
+
+tasks.register('testLegacyJarOverlay', JavaExec) {
+    group = 'verification'
+    description = 'Checks legacy client overlay order and protects the vanilla JAR without network access.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.asbestosstar.moremodloadersmodpacks.legacyjar.LegacyJarOverlayTest'
+}
+
+tasks.register('testExtraVersionRows', JavaExec) {
+    group = 'verification'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.asbestosstar.moremodloadersmodpacks.ui.ExtraVersionRowsTest'
+    systemProperty 'java.awt.headless', 'true'
+}
+
+// The offline regression suites use Java mains rather than a test framework.
+tasks.named('test') {
+    failOnNoDiscoveredTests = false
+    dependsOn 'testFeatureCreepVersions', 'testRiftProfiles', 'testNilLoaderRuntime', 'testM3LProfiles', 'testPlexusProfiles', 'testWLoaderRuntime', 'testLegacyJarOverlay', 'testOsirusProfiles', 'testExtraVersionRows'
 }

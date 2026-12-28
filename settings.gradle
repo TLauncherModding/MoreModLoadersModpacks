@@ -1,4 +1,4 @@
-rootProject.name = 'example-mod'
+rootProject.name = 'more-mod-loaders-modpacks'
 
 def localTlLoom = providers.gradleProperty('tl-loom-build').getOrNull()
 if (localTlLoom != null) {

@@ -1,6 +1,8 @@
 {
-  "id": "example-mod",
+  "id": "more-mod-loaders-modpacks",
+  "name": "MoreModLoadersModpacks",
+  "description": "Adds support for more modpack formats and mod loaders in both .minecraft folders and tlmods instances.",
   "version": "1.0.0",
-  "mixins": ["example-mod.mixins.json"],
-  "accessWideners": ["example-mod.accesswidener"]
+  "mixins": ["more-mod-loaders-modpacks.mixins.json"],
+  "accessWideners": ["more-mod-loaders-modpacks.accesswidener"]
 }
