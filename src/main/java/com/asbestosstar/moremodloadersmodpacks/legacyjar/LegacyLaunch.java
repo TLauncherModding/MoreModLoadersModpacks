@@ -25,7 +25,8 @@ public final class LegacyLaunch {
                     if (type == null) continue;
                     var candidate = LegacyRecipes.instanceLoader(type.getName(), type.getId(),
                             build == null ? null : build.getId(), game == null ? null : game.getName());
-                    if (candidate == null) continue;
+                    if (candidate == null || (candidate == LegacyRecipes.Loader.LITELOADER
+                            && (game == null || !LegacyRecipes.supports(candidate, game.getName())))) continue;
                     if (loader != null && loader != candidate) {
                         throw new IOException("Multiple legacy loaders specified for " + version.getID());
                     }
@@ -46,8 +47,9 @@ public final class LegacyLaunch {
         String game = version.isModpack()
                 ? (fileName.endsWith(".jar") ? fileName.substring(0, fileName.length() - 4) : "")
                 : LegacyRecipes.sharedGame(loader, version.getID());
-        if (!LegacyRecipes.supports(loader, game) || !fileName.equals(game + ".jar")
-                || !Files.isRegularFile(vanilla)) {
+        boolean expectedName = fileName.equals(game + ".jar")
+                || (!version.isModpack() && fileName.equals(version.getID() + ".jar"));
+        if (!LegacyRecipes.supports(loader, game) || !expectedName || !Files.isRegularFile(vanilla)) {
             throw new IOException("Missing or unsupported inherited game JAR for " + version.getID() + ": " + vanilla);
         }
         var recipe = LegacyRecipes.recipe(loader, game);

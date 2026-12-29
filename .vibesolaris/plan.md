@@ -1,8 +1,7 @@
 # VibeSolaris Plan
-title: Keep Versions catalog work off the Swing UI thread
-revision: 77
+title: Install the rebuilt TLauncher mod
+revision: 96
 state: accepted
 
 tasks:
-1|0|-|running|Move catalog preparation to background workers and defer updates while the dropdown is open
-2|0|1|planned|Run dropdown regressions and verify launcher mixin transformation
+1|0|-|running|Copy the rebuilt JAR into TLauncher’s starter/mods folder and verify it matches byte for byte

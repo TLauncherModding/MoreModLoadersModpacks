@@ -120,8 +120,16 @@ tasks.register('testExtraVersionRows', JavaExec) {
     systemProperty 'java.awt.headless', 'true'
 }
 
+tasks.register('testLiteLoaderProfiles', JavaExec) {
+    group = 'verification'
+    description = 'Checks pinned LiteLoader pairings, profile ownership, and offline runtime verification.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.asbestosstar.moremodloadersmodpacks.liteloader.LiteLoaderProfilesTest'
+}
+
 // The offline regression suites use Java mains rather than a test framework.
 tasks.named('test') {
     failOnNoDiscoveredTests = false
-    dependsOn 'testFeatureCreepVersions', 'testRiftProfiles', 'testNilLoaderRuntime', 'testM3LProfiles', 'testPlexusProfiles', 'testWLoaderRuntime', 'testLegacyJarOverlay', 'testOsirusProfiles', 'testExtraVersionRows'
+    dependsOn 'testFeatureCreepVersions', 'testRiftProfiles', 'testNilLoaderRuntime', 'testM3LProfiles', 'testPlexusProfiles', 'testWLoaderRuntime', 'testLegacyJarOverlay', 'testOsirusProfiles', 'testExtraVersionRows', 'testLiteLoaderProfiles'
 }

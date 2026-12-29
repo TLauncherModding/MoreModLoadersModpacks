@@ -2,6 +2,7 @@ package com.asbestosstar.moremodloadersmodpacks.ui;
 
 import com.asbestosstar.moremodloadersmodpacks.featurecreep.FeatureCreepInstall;
 import com.asbestosstar.moremodloadersmodpacks.legacyjar.LegacyRecipes;
+import com.asbestosstar.moremodloadersmodpacks.liteloader.LiteLoaderProfiles;
 import com.asbestosstar.moremodloadersmodpacks.m3l.M3LProfiles;
 import com.asbestosstar.moremodloadersmodpacks.nilloader.NilLoaderProfiles;
 import com.asbestosstar.moremodloadersmodpacks.osirus.OsirusProfiles;
@@ -31,10 +32,12 @@ public final class SharedVersionNames {
         if (id == null) return null;
         if (OsirusProfiles.UNOBFUSCATED.equals(id)) return new Name("", id);
         if (M3LProfiles.SHARED_ID.equals(id)) return new Name("M3L", M3LProfiles.GAME);
+        var lite = LiteLoaderProfiles.sharedLoader(id);
+        if (lite != null) return new Name(lite.label, LiteLoaderProfiles.sharedGame(lite, id));
         var legacy = LegacyRecipes.sharedLoader(id);
         if (legacy != null) {
             String label = switch (legacy) {
-                case FORGE -> "Forge";
+                case FORGE, LITELOADER -> legacy.label;
                 case MODLOADER -> "Risugami’s ModLoader";
                 case MODLOADER_MP -> "ModLoader + ModLoaderMP";
             };

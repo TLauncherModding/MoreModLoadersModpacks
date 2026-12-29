@@ -8,7 +8,8 @@ public final class LegacyRecipes {
     public enum Loader {
         FORGE("forge", "Forge", -17301),
         MODLOADER("risugamimodloader", "Risugami's ModLoader", -17302),
-        MODLOADER_MP("risugamimodloadermp", "Risugami's ModLoader + ModLoaderMP", -17303);
+        MODLOADER_MP("risugamimodloadermp", "Risugami's ModLoader + ModLoaderMP", -17303),
+        LITELOADER("liteloader", "LiteLoader", -112201);
 
         public final String id, label;
         public final long dtoId;
@@ -87,6 +88,14 @@ public final class LegacyRecipes {
             "1.0", new Recipe("1.2.5", List.of(ML.get("1.0"), MP.get("1.0"),
                     forge("1.2.5", "a4483b0121eb5ed7a4079774a33b4d8dd165472780f840539f7c6830a4cb7e38"))));
 
+    private static final Map<String, Recipe> LITELOADER = Map.of(
+            "1.3.2", new Recipe("1.3.2_00", List.of(new Archive(
+                    "https://web.archive.org/web/20171025144140id_/http://dl.liteloader.com/redist/legacy/liteloader_1.3.2_00.zip",
+                    "47bad9e2ec3752a1168e9b0cc4803b9701d4daf0e93f7185c06d887ddbf3d01d", false))),
+            "1.4.7", new Recipe("1.4.7_00", List.of(new Archive(
+                    "https://web.archive.org/web/20171025144131id_/http://dl.liteloader.com/redist/legacy/liteloader_1.4.7_00.zip",
+                    "b91e16eaf92b15135e5d143002c045a1917180ba720c1abd7c4417c524da3e92", false))));
+
     private LegacyRecipes() {}
 
     public static Loader loader(String id) {
@@ -158,6 +167,7 @@ public final class LegacyRecipes {
     static Recipe recipe(Loader loader, String game) {
         return switch (loader) {
             case FORGE -> FORGE.get(game);
+            case LITELOADER -> LITELOADER.get(game);
             case MODLOADER -> ML.containsKey(game) ? new Recipe("Pinned for " + game, List.of(ML.get(game))) : null;
             case MODLOADER_MP -> ML.containsKey(game) && MP.containsKey(game) ? new Recipe("Pinned for " + game, List.of(ML.get(game), MP.get(game))) : null;
         };

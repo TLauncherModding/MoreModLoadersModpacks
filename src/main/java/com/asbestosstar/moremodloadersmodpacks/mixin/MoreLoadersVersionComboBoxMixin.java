@@ -1,5 +1,6 @@
 package com.asbestosstar.moremodloadersmodpacks.mixin;
 
+import com.asbestosstar.moremodloadersmodpacks.liteloader.LiteLoaderProfiles;
 import com.asbestosstar.moremodloadersmodpacks.osirus.OsirusProfiles;
 import com.asbestosstar.moremodloadersmodpacks.legacyjar.LegacyRecipes;
 import com.asbestosstar.moremodloadersmodpacks.legacyjar.LegacyProfiles;
@@ -130,7 +131,13 @@ public abstract class MoreLoadersVersionComboBoxMixin {
                 moreloaders$add(additions, moreloaders$descriptor(WLoaderProfiles.sharedVersionId(game)));
             }
         }
+        for (var loader : LiteLoaderProfiles.Loader.values()) {
+            for (String game : LiteLoaderProfiles.catalog(loader, vanilla)) {
+                moreloaders$add(additions, moreloaders$descriptor(LiteLoaderProfiles.sharedId(loader, game)));
+            }
+        }
         for (var loader : LegacyRecipes.Loader.values()) {
+            if (loader == LegacyRecipes.Loader.LITELOADER) continue;
             for (String game : LegacyRecipes.games(loader, vanilla)) {
                 moreloaders$add(additions, moreloaders$descriptor(LegacyRecipes.sharedId(loader, game)));
             }
@@ -280,20 +287,22 @@ public abstract class MoreLoadersVersionComboBoxMixin {
         if (id == null) return;
         boolean alternate = OsirusProfiles.UNOBFUSCATED.equals(id);
         boolean osirus = id.startsWith(OsirusProfiles.PREFIX) && OsirusProfiles.supports(id.substring(OsirusProfiles.PREFIX.length()));
+        var lite = LiteLoaderProfiles.sharedLoader(id);
         var legacy = LegacyRecipes.sharedLoader(id);
         boolean m3l = M3LProfiles.SHARED_ID.equals(id);
         boolean rift = id.startsWith(RiftVersions.PREFIX);
         boolean nil = id.startsWith(NilLoaderProfiles.PREFIX);
         boolean wloader = id.startsWith(WLoaderProfiles.PREFIX);
         boolean plexus = id.startsWith(PlexusProfiles.PREFIX);
-        if (!alternate && !osirus && legacy == null && !m3l && !rift && !nil && !wloader && !plexus && !id.startsWith(FeatureCreepInstall.PREFIX)) return;
+        if (!alternate && !osirus && lite == null && legacy == null && !m3l && !rift && !nil && !wloader && !plexus && !id.startsWith(FeatureCreepInstall.PREFIX)) return;
         String prefix = osirus ? OsirusProfiles.PREFIX : rift ? RiftVersions.PREFIX : nil ? NilLoaderProfiles.PREFIX : wloader ? WLoaderProfiles.PREFIX : plexus ? PlexusProfiles.PREFIX : FeatureCreepInstall.PREFIX;
-        String game = alternate ? id : legacy != null ? LegacyRecipes.sharedGame(legacy, id) : m3l ? M3LProfiles.GAME : id.substring(prefix.length());
-        if (!alternate && !osirus && legacy == null && !m3l && !(rift ? RiftVersions.supportsMinecraft(game) : nil ? NilLoaderProfiles.supportsMinecraft(game)
+        String game = alternate ? id : lite != null ? LiteLoaderProfiles.sharedGame(lite, id) : legacy != null ? LegacyRecipes.sharedGame(legacy, id) : m3l ? M3LProfiles.GAME : id.substring(prefix.length());
+        if (!alternate && !osirus && lite == null && legacy == null && !m3l && !(rift ? RiftVersions.supportsMinecraft(game) : nil ? NilLoaderProfiles.supportsMinecraft(game)
                 : wloader ? WLoaderProfiles.supportsMinecraft(game) : plexus ? PlexusProfiles.validGame(game) : FeatureCreepVersions.supportsMinecraft(game))) return;
         try {
             var root = MinecraftUtil.getWorkingDirectory().toPath();
             if (alternate || osirus) OsirusProfiles.ensureSharedProfile(root, game, osirus);
+            else if (lite != null) LiteLoaderProfiles.ensureSharedProfile(root, lite, game);
             else if (legacy != null) LegacyProfiles.ensureSharedProfile(root, legacy, game);
             else if (m3l) M3LProfiles.ensureSharedProfile(root, game);
             else if (rift) RiftProfiles.ensureSharedProfile(root, game);

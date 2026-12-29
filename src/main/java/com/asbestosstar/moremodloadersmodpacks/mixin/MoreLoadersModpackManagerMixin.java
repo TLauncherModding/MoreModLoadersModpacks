@@ -1,5 +1,6 @@
 package com.asbestosstar.moremodloadersmodpacks.mixin;
 
+import com.asbestosstar.moremodloadersmodpacks.liteloader.LiteLoaderProfiles;
 import com.asbestosstar.moremodloadersmodpacks.osirus.OsirusProfiles;
 import com.asbestosstar.moremodloadersmodpacks.legacyjar.LegacyRecipes;
 import com.asbestosstar.moremodloadersmodpacks.legacyjar.LegacyProfiles;
@@ -38,6 +39,7 @@ public abstract class MoreLoadersModpackManagerMixin {
             throws IOException {
         var metadata = (org.tlauncher.modpack.domain.client.version.ModpackVersionDTO) modpack.getVersion();
         String game = metadata.getGameVersionDTO() == null ? null : metadata.getGameVersionDTO().getName();
+        var lite = LiteLoaderProfiles.loader(type.getName());
         var legacy = LegacyRecipes.instanceLoader(type.getName(), type.getId(), version == null ? null : version.getId(), game);
         boolean m3l = M3LProfiles.LOADER_ID.equals(type.getName());
         boolean rift = RiftVersions.LOADER_ID.equals(type.getName());
@@ -45,11 +47,12 @@ public abstract class MoreLoadersModpackManagerMixin {
         boolean wloader = WLoaderProfiles.LOADER_ID.equals(type.getName());
         boolean osirus = OsirusProfiles.LOADER_ID.equals(type.getName());
         boolean plexus = PlexusProfiles.LOADER_ID.equals(type.getName());
-        if (legacy == null && !m3l && !rift && !nil && !wloader && !plexus && !osirus && !FeatureCreepProfiles.LOADER_ID.equals(type.getName())) {
+        if (lite == null && legacy == null && !m3l && !rift && !nil && !wloader && !plexus && !osirus && !FeatureCreepProfiles.LOADER_ID.equals(type.getName())) {
             return manager.getCompleteVersionByMinecraftVersionTypeAndId(type, version);
         }
         try {
-            var profile = legacy != null ? LegacyProfiles.profile(instanceName, legacy, game)
+            var profile = lite != null ? LiteLoaderProfiles.profile(instanceName, lite, game)
+                    : legacy != null ? LegacyProfiles.profile(instanceName, legacy, game)
                     : m3l ? M3LProfiles.profile(instanceName, game)
                     : rift ? RiftProfiles.profile(instanceName, game)
                     : wloader ? WLoaderProfiles.profile(instanceName, game)

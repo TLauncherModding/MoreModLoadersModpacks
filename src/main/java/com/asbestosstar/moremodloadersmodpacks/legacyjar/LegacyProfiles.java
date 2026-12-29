@@ -1,7 +1,6 @@
 package com.asbestosstar.moremodloadersmodpacks.legacyjar;
 
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
@@ -32,7 +31,8 @@ public final class LegacyProfiles {
         }
         var expected = profile(id, loader, game);
         if (Files.exists(target, LinkOption.NOFOLLOW_LINKS)) {
-            if (!expected.equals(JsonParser.parseString(Files.readString(target)))) {
+            Path vanilla = root.resolve("versions").resolve(game).resolve(game + ".json");
+            if (!SharedProfileMetadata.matches(target, expected, vanilla)) {
                 throw new IOException("Refusing to overwrite an unmanaged legacy profile: " + id);
             }
             return;

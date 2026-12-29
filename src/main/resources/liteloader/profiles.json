@@ -1,0 +1,3071 @@
+{
+  "1.10.2": {
+    "build": "1.10.2",
+    "source": "https://archive.org/download/liteloaderinstaller/liteloader-installer-1.10.2-00.jar",
+    "archiveSha256": "3d7492a8807959fa0f5dd9c73850f0aa1577a011b469c73e99302a674f576bd3",
+    "entry": "liteloader-1.10.2-release.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.10.2",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.10.2/liteloader-1.10.2.jar",
+          "url": "",
+          "sha1": "6059f3f484776578b451b17dff54ad5da2e1e4d6",
+          "size": 1501833
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --versionType ${version_type} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.12"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "url": "https://repo.maven.apache.org/maven2/"
+        }
+      ]
+    },
+    "forge": {
+      "build": "12.18.3.2511",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --tweakClass net.minecraftforge.fml.common.launcher.FMLTweaker --versionType Forge --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.10.2-12.18.3.2511:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.10.2-12.18.3.2511/forge-1.10.2-12.18.3.2511-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.10.2-12.18.3.2511/forge-1.10.2-12.18.3.2511-universal.jar",
+              "sha1": "7560ca0432084f1b34d8b355371ba5889000544a",
+              "size": 4317031
+            }
+          }
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.12",
+          "serverreq": true
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "serverreq": true,
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "jline:jline:2.13",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "2d9530d0a25daffaffda7c35037b046b627bb171"
+          ],
+          "serverreq": true,
+          "clientreq": false
+        },
+        {
+          "name": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+            "25a86ccfdb6f6dfe08971f4825d0a01be83a6f2e"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "com.typesafe:config:1.2.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+            "7d7bc36df0989d72f2d5d057309675777acc528b"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+            "8c9aaeeb68487ca519411a14068e1b4d69739207"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+            "1444992390544ba3780867a13ff696a89d7d1639"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+            "1e4df76e835201c6eabd43adca89ab11f225f134"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+            "a1cbbcbde1dcc614f4253ed1aa0b320bc78d8f1d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-reflect:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+            "91ce0f0be20f4a536321724b4b3bbc6530ddcd88"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-swing_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+            "d77152691dcf5bbdb00529af37aa7d3d887b3e63"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-xml_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+            "62736b01689d56b6d09a0164b7ef9da2b0b9633d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.6",
+          "serverreq": true
+        },
+        {
+          "name": "java3d:vecmath:1.5.2",
+          "clientreq": true,
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.trove4j:trove4j:3.0.3",
+          "clientreq": true,
+          "serverreq": true
+        }
+      ]
+    }
+  },
+  "1.10": {
+    "build": "1.10 b4",
+    "source": "https://archive.org/download/liteloaderinstaller/liteloader-installer-1.10-00-SNAPSHOT.jar",
+    "archiveSha256": "82a239a4f6456d71157004ccb39a365077076deaa6810f1a4d14259e02ffa685",
+    "entry": "liteloader-1.10-SNAPSHOT-release.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.10-SNAPSHOT",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.10-SNAPSHOT/liteloader-1.10-SNAPSHOT.jar",
+          "url": "",
+          "sha1": "8d91cbf433f08dc20bd54ac61bfeb523eb5522ba",
+          "size": 1397049
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --versionType ${version_type} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.12"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "url": "https://repo.maven.apache.org/maven2/"
+        }
+      ]
+    },
+    "forge": {
+      "build": "12.18.0.2000-1.10.0",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --tweakClass net.minecraftforge.fml.common.launcher.FMLTweaker --versionType Forge --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.10-12.18.0.2000-1.10.0:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.10-12.18.0.2000-1.10.0/forge-1.10-12.18.0.2000-1.10.0-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.10-12.18.0.2000-1.10.0/forge-1.10-12.18.0.2000-1.10.0-universal.jar",
+              "sha1": "55825382251de8f38308a30f13c1c8d65dd069e6",
+              "size": 4069431
+            }
+          }
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.12",
+          "serverreq": true
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "serverreq": true,
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "jline:jline:2.13",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "2d9530d0a25daffaffda7c35037b046b627bb171"
+          ],
+          "serverreq": true,
+          "clientreq": false
+        },
+        {
+          "name": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+            "25a86ccfdb6f6dfe08971f4825d0a01be83a6f2e"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "com.typesafe:config:1.2.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+            "7d7bc36df0989d72f2d5d057309675777acc528b"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+            "8c9aaeeb68487ca519411a14068e1b4d69739207"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+            "1444992390544ba3780867a13ff696a89d7d1639"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+            "1e4df76e835201c6eabd43adca89ab11f225f134"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+            "a1cbbcbde1dcc614f4253ed1aa0b320bc78d8f1d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-reflect:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+            "91ce0f0be20f4a536321724b4b3bbc6530ddcd88"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-swing_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+            "d77152691dcf5bbdb00529af37aa7d3d887b3e63"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-xml_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+            "62736b01689d56b6d09a0164b7ef9da2b0b9633d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.6",
+          "serverreq": true
+        },
+        {
+          "name": "java3d:vecmath:1.5.2",
+          "clientreq": true,
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.trove4j:trove4j:3.0.3",
+          "clientreq": true,
+          "serverreq": true
+        }
+      ]
+    }
+  },
+  "1.11.2": {
+    "build": "1.11.2 b13",
+    "source": "https://archive.org/download/liteloaderinstaller/SNAPSHOT/1.11/liteloader-installer-1.11.2-00-SNAPSHOT.jar",
+    "archiveSha256": "8d37d3885f40be3d414cd9d600dc09d31f49f9dc948c63c22a75c0f1b8b1338d",
+    "entry": "liteloader-1.11.2-SNAPSHOT-release.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.11.2-SNAPSHOT",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.11.2-SNAPSHOT/liteloader-1.11.2-SNAPSHOT.jar",
+          "url": "",
+          "sha1": "c76c4c716c8f727267f68f2dc4361fb580aaf9e6",
+          "size": 1685422
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --versionType ${version_type} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.12"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "url": "https://repo.maven.apache.org/maven2/"
+        }
+      ]
+    },
+    "forge": {
+      "build": "13.20.1.2588",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --tweakClass net.minecraftforge.fml.common.launcher.FMLTweaker --versionType Forge --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.11.2-13.20.1.2588:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.11.2-13.20.1.2588/forge-1.11.2-13.20.1.2588-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.11.2-13.20.1.2588/forge-1.11.2-13.20.1.2588-universal.jar",
+              "sha1": "acd5d24c3f58590b6a9da6e0e2aa14bd6dcc5166",
+              "size": 4487772
+            }
+          }
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.12",
+          "serverreq": true
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "serverreq": true,
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "jline:jline:2.13",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "2d9530d0a25daffaffda7c35037b046b627bb171"
+          ],
+          "serverreq": true,
+          "clientreq": false
+        },
+        {
+          "name": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+            "25a86ccfdb6f6dfe08971f4825d0a01be83a6f2e"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "com.typesafe:config:1.2.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+            "7d7bc36df0989d72f2d5d057309675777acc528b"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+            "8c9aaeeb68487ca519411a14068e1b4d69739207"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+            "1444992390544ba3780867a13ff696a89d7d1639"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+            "1e4df76e835201c6eabd43adca89ab11f225f134"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+            "a1cbbcbde1dcc614f4253ed1aa0b320bc78d8f1d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-reflect:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+            "91ce0f0be20f4a536321724b4b3bbc6530ddcd88"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-swing_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+            "d77152691dcf5bbdb00529af37aa7d3d887b3e63"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-xml_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+            "62736b01689d56b6d09a0164b7ef9da2b0b9633d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.6",
+          "serverreq": true
+        },
+        {
+          "name": "java3d:vecmath:1.5.2",
+          "clientreq": true,
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.trove4j:trove4j:3.0.3",
+          "clientreq": true,
+          "serverreq": true
+        }
+      ]
+    }
+  },
+  "1.11": {
+    "build": "1.11 b13",
+    "source": "https://archive.org/download/liteloaderinstaller/SNAPSHOT/1.11/jar/liteloader-installer-1.11-00-SNAPSHOT.jar",
+    "archiveSha256": "7d965fc086c0f26602aa9099fb786a415cf0406a8d98aa3f91e779cfdf0a8a20",
+    "entry": "liteloader-1.11-SNAPSHOT-release.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.11-SNAPSHOT",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.11-SNAPSHOT/liteloader-1.11-SNAPSHOT.jar",
+          "url": "",
+          "sha1": "8e89317041dd55feba1dadbd3e84f3940113fc68",
+          "size": 1577336
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --versionType ${version_type} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.12"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "url": "https://repo.maven.apache.org/maven2/"
+        }
+      ]
+    },
+    "forge": {
+      "build": "13.19.1.2189",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --tweakClass net.minecraftforge.fml.common.launcher.FMLTweaker --versionType Forge --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.11-13.19.1.2189:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.11-13.19.1.2189/forge-1.11-13.19.1.2189-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.11-13.19.1.2189/forge-1.11-13.19.1.2189-universal.jar",
+              "sha1": "c390949fbb97f48e706ca8bf1c4bbe2e35a72898",
+              "size": 4258883
+            }
+          }
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.12",
+          "serverreq": true
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "serverreq": true,
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "jline:jline:2.13",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "2d9530d0a25daffaffda7c35037b046b627bb171"
+          ],
+          "serverreq": true,
+          "clientreq": false
+        },
+        {
+          "name": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+            "25a86ccfdb6f6dfe08971f4825d0a01be83a6f2e"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "com.typesafe:config:1.2.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+            "7d7bc36df0989d72f2d5d057309675777acc528b"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+            "8c9aaeeb68487ca519411a14068e1b4d69739207"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+            "1444992390544ba3780867a13ff696a89d7d1639"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+            "1e4df76e835201c6eabd43adca89ab11f225f134"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+            "a1cbbcbde1dcc614f4253ed1aa0b320bc78d8f1d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-reflect:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+            "91ce0f0be20f4a536321724b4b3bbc6530ddcd88"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-swing_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+            "d77152691dcf5bbdb00529af37aa7d3d887b3e63"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-xml_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+            "62736b01689d56b6d09a0164b7ef9da2b0b9633d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.6",
+          "serverreq": true
+        },
+        {
+          "name": "java3d:vecmath:1.5.2",
+          "clientreq": true,
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.trove4j:trove4j:3.0.3",
+          "clientreq": true,
+          "serverreq": true
+        }
+      ]
+    }
+  },
+  "1.12.1": {
+    "build": "1.12.1 b3",
+    "source": "https://archive.org/download/liteloaderinstaller/SNAPSHOT/1.12/liteloader-installer-1.12.1-00-SNAPSHOT.jar",
+    "archiveSha256": "316da4c0cac00b056327468b06833a38ce186b063a84545788f0822d040687e9",
+    "entry": "liteloader-1.12.1-SNAPSHOT-release.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.12.1-SNAPSHOT",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.12.1-SNAPSHOT/liteloader-1.12.1-SNAPSHOT.jar",
+          "url": "",
+          "sha1": "e4a4ca371083391192d5a2dc6b97d0a2996e083c",
+          "size": 1687807
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --versionType ${version_type} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.12"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "url": "https://repo.maven.apache.org/maven2/"
+        }
+      ]
+    },
+    "forge": {
+      "build": "14.22.1.2478",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --tweakClass net.minecraftforge.fml.common.launcher.FMLTweaker --versionType Forge --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.12.1-14.22.1.2478:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.12.1-14.22.1.2478/forge-1.12.1-14.22.1.2478-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.1-14.22.1.2478/forge-1.12.1-14.22.1.2478-universal.jar",
+              "sha1": "4d35c6fe3d50398a8cb84856656ffa7243ba3edf",
+              "size": 4540173
+            }
+          }
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.12",
+          "serverreq": true
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "2ea49e08b876bbd33e0a7ce75c8f371d29e1f10a"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "jline:jline:2.13",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "2d9530d0a25daffaffda7c35037b046b627bb171"
+          ],
+          "serverreq": true,
+          "clientreq": false
+        },
+        {
+          "name": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+            "25a86ccfdb6f6dfe08971f4825d0a01be83a6f2e"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "com.typesafe:config:1.2.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+            "7d7bc36df0989d72f2d5d057309675777acc528b"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+            "8c9aaeeb68487ca519411a14068e1b4d69739207"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+            "1444992390544ba3780867a13ff696a89d7d1639"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+            "1e4df76e835201c6eabd43adca89ab11f225f134"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+            "a1cbbcbde1dcc614f4253ed1aa0b320bc78d8f1d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-reflect:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+            "91ce0f0be20f4a536321724b4b3bbc6530ddcd88"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-swing_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+            "d77152691dcf5bbdb00529af37aa7d3d887b3e63"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-xml_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+            "62736b01689d56b6d09a0164b7ef9da2b0b9633d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:5.0.3",
+          "serverreq": true
+        },
+        {
+          "name": "java3d:vecmath:1.5.2",
+          "clientreq": true,
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.trove4j:trove4j:3.0.3",
+          "clientreq": true,
+          "serverreq": true
+        }
+      ]
+    }
+  },
+  "1.12.2": {
+    "build": "1.12.2 b4",
+    "source": "https://archive.org/download/liteloaderinstaller/SNAPSHOT/1.12/liteloader-installer-1.12.2-00-SNAPSHOT.jar",
+    "archiveSha256": "28b26e1397b2fddc5a0e43b79a44b61229e4d26e6a57f4e2e972c6e48d4e70f5",
+    "entry": "liteloader-1.12.2-SNAPSHOT-release.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.12.2-SNAPSHOT",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.12.2-SNAPSHOT/liteloader-1.12.2-SNAPSHOT.jar",
+          "url": "",
+          "sha1": "d71bcab251d1b36e4827c8f7e7499596a1bd7c62",
+          "size": 1680383
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --versionType ${version_type} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.12"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.2",
+          "url": "https://repo.maven.apache.org/maven2/"
+        }
+      ]
+    },
+    "forge": {
+      "build": "14.23.5.2859",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --tweakClass net.minecraftforge.fml.common.launcher.FMLTweaker --versionType Forge --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.12.2-14.23.5.2859:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.12.2-14.23.5.2859/forge-1.12.2-14.23.5.2859-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.2-14.23.5.2859/forge-1.12.2-14.23.5.2859-universal.jar",
+              "sha1": "bfc07a510e23e5181b6a32fdcea9c9d9a1445a46",
+              "size": 4466108
+            }
+          }
+        },
+        {
+          "name": "org.ow2.asm:asm-debug-all:5.2",
+          "downloads": {
+            "artifact": {
+              "path": "org/ow2/asm/asm-debug-all/5.2/asm-debug-all-5.2.jar",
+              "url": "https://maven.minecraftforge.net/org/ow2/asm/asm-debug-all/5.2/asm-debug-all-5.2.jar",
+              "sha1": "3354e11e2b34215f06dab629ab88e06aca477c19",
+              "size": 387903
+            }
+          },
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.12",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar",
+              "url": "https://libraries.minecraft.net/net/minecraft/launchwrapper/1.12/launchwrapper-1.12.jar",
+              "sha1": "111e7bea9c968cdb3d06ef4632bf7ff0824d0f36",
+              "size": 32999
+            }
+          }
+        },
+        {
+          "name": "org.jline:jline:3.5.1",
+          "downloads": {
+            "artifact": {
+              "path": "org/jline/jline/3.5.1/jline-3.5.1.jar",
+              "url": "https://maven.minecraftforge.net/org/jline/jline/3.5.1/jline-3.5.1.jar",
+              "sha1": "51800e9d7a13608894a5a28eed0f5c7fa2f300fb",
+              "size": 614590
+            }
+          }
+        },
+        {
+          "name": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+          "downloads": {
+            "artifact": {
+              "path": "com/typesafe/akka/akka-actor_2.11/2.3.3/akka-actor_2.11-2.3.3.jar",
+              "url": "https://maven.minecraftforge.net/com/typesafe/akka/akka-actor_2.11/2.3.3/akka-actor_2.11-2.3.3.jar",
+              "sha1": "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+              "size": 2514991
+            }
+          }
+        },
+        {
+          "name": "com.typesafe:config:1.2.1",
+          "downloads": {
+            "artifact": {
+              "path": "com/typesafe/config/1.2.1/config-1.2.1.jar",
+              "url": "https://maven.minecraftforge.net/com/typesafe/config/1.2.1/config-1.2.1.jar",
+              "sha1": "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+              "size": 219554
+            }
+          }
+        },
+        {
+          "name": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+          "downloads": {
+            "artifact": {
+              "path": "org/scala-lang/scala-actors-migration_2.11/1.1.0/scala-actors-migration_2.11-1.1.0.jar",
+              "url": "https://maven.minecraftforge.net/org/scala-lang/scala-actors-migration_2.11/1.1.0/scala-actors-migration_2.11-1.1.0.jar",
+              "sha1": "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+              "size": 58018
+            }
+          }
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.11.1",
+          "downloads": {
+            "artifact": {
+              "path": "org/scala-lang/scala-compiler/2.11.1/scala-compiler-2.11.1.jar",
+              "url": "https://maven.minecraftforge.net/org/scala-lang/scala-compiler/2.11.1/scala-compiler-2.11.1.jar",
+              "sha1": "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+              "size": 13449765
+            }
+          }
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2_mc",
+          "downloads": {
+            "artifact": {
+              "path": "org/scala-lang/plugins/scala-continuations-library_2.11/1.0.2_mc/scala-continuations-library_2.11-1.0.2_mc.jar",
+              "url": "https://maven.minecraftforge.net/org/scala-lang/plugins/scala-continuations-library_2.11/1.0.2_mc/scala-continuations-library_2.11-1.0.2_mc.jar",
+              "sha1": "0e517c53a7e9acd6b1668c5a35eccbaa3bab9aac",
+              "size": 25365
+            }
+          }
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2_mc",
+          "downloads": {
+            "artifact": {
+              "path": "org/scala-lang/plugins/scala-continuations-plugin_2.11.1/1.0.2_mc/scala-continuations-plugin_2.11.1-1.0.2_mc.jar",
+              "url": "https://maven.minecraftforge.net/org/scala-lang/plugins/scala-continuations-plugin_2.11.1/1.0.2_mc/scala-continuations-plugin_2.11.1-1.0.2_mc.jar",
+              "sha1": "f361a3283452c57fa30c1ee69448995de23c60f7",
+              "size": 206575
+            }
+          }
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.11.1",
+          "downloads": {
+            "artifact": {
+              "path": "org/scala-lang/scala-library/2.11.1/scala-library-2.11.1.jar",
+              "url": "https://maven.minecraftforge.net/org/scala-lang/scala-library/2.11.1/scala-library-2.11.1.jar",
+              "sha1": "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+              "size": 5538130
+            }
+          }
+        },
+        {
+          "name": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+          "downloads": {
+            "artifact": {
+              "path": "org/scala-lang/scala-parser-combinators_2.11/1.0.1/scala-parser-combinators_2.11-1.0.1.jar",
+              "url": "https://maven.minecraftforge.net/org/scala-lang/scala-parser-combinators_2.11/1.0.1/scala-parser-combinators_2.11-1.0.1.jar",
+              "sha1": "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+              "size": 419701
+            }
+          }
+        },
+        {
+          "name": "org.scala-lang:scala-reflect:2.11.1",
+          "downloads": {
+            "artifact": {
+              "path": "org/scala-lang/scala-reflect/2.11.1/scala-reflect-2.11.1.jar",
+              "url": "https://maven.minecraftforge.net/org/scala-lang/scala-reflect/2.11.1/scala-reflect-2.11.1.jar",
+              "sha1": "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+              "size": 4372892
+            }
+          }
+        },
+        {
+          "name": "org.scala-lang:scala-swing_2.11:1.0.1",
+          "downloads": {
+            "artifact": {
+              "path": "org/scala-lang/scala-swing_2.11/1.0.1/scala-swing_2.11-1.0.1.jar",
+              "url": "https://maven.minecraftforge.net/org/scala-lang/scala-swing_2.11/1.0.1/scala-swing_2.11-1.0.1.jar",
+              "sha1": "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+              "size": 726500
+            }
+          }
+        },
+        {
+          "name": "org.scala-lang:scala-xml_2.11:1.0.2",
+          "downloads": {
+            "artifact": {
+              "path": "org/scala-lang/scala-xml_2.11/1.0.2/scala-xml_2.11-1.0.2.jar",
+              "url": "https://maven.minecraftforge.net/org/scala-lang/scala-xml_2.11/1.0.2/scala-xml_2.11-1.0.2.jar",
+              "sha1": "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+              "size": 648679
+            }
+          }
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "downloads": {
+            "artifact": {
+              "path": "lzma/lzma/0.0.1/lzma-0.0.1.jar",
+              "url": "https://libraries.minecraft.net/lzma/lzma/0.0.1/lzma-0.0.1.jar",
+              "sha1": "521616dc7487b42bef0e803bd2fa3faf668101d7",
+              "size": 5762
+            }
+          }
+        },
+        {
+          "name": "java3d:vecmath:1.5.2",
+          "downloads": {
+            "artifact": {
+              "path": "java3d/vecmath/1.5.2/vecmath-1.5.2.jar",
+              "url": "https://libraries.minecraft.net/java3d/vecmath/1.5.2/vecmath-1.5.2.jar",
+              "sha1": "79846ba34cbd89e2422d74d53752f993dcc2ccaf",
+              "size": 318956
+            }
+          }
+        },
+        {
+          "name": "net.sf.trove4j:trove4j:3.0.3",
+          "downloads": {
+            "artifact": {
+              "path": "net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar",
+              "url": "https://libraries.minecraft.net/net/sf/trove4j/trove4j/3.0.3/trove4j-3.0.3.jar",
+              "sha1": "42ccaf4761f0dfdfa805c9e340d99a755907e2dd",
+              "size": 2523218
+            }
+          }
+        },
+        {
+          "name": "org.apache.maven:maven-artifact:3.5.3",
+          "downloads": {
+            "artifact": {
+              "path": "org/apache/maven/maven-artifact/3.5.3/maven-artifact-3.5.3.jar",
+              "url": "https://maven.minecraftforge.net/org/apache/maven/maven-artifact/3.5.3/maven-artifact-3.5.3.jar",
+              "sha1": "7dc72b6d6d8a6dced3d294ed54c2cc3515ade9f4",
+              "size": 54961
+            }
+          }
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:5.0.3",
+          "downloads": {
+            "artifact": {
+              "path": "net/sf/jopt-simple/jopt-simple/5.0.3/jopt-simple-5.0.3.jar",
+              "url": "https://libraries.minecraft.net/net/sf/jopt-simple/jopt-simple/5.0.3/jopt-simple-5.0.3.jar",
+              "sha1": "cdd846cfc4e0f7eefafc02c0f5dce32b9303aa2a",
+              "size": 78175
+            }
+          }
+        },
+        {
+          "name": "org.apache.logging.log4j:log4j-api:2.15.0",
+          "downloads": {
+            "artifact": {
+              "path": "org/apache/logging/log4j/log4j-api/2.15.0/log4j-api-2.15.0.jar",
+              "url": "https://maven.minecraftforge.net/org/apache/logging/log4j/log4j-api/2.15.0/log4j-api-2.15.0.jar",
+              "sha1": "4a5aa7e55a29391c6f66e0b259d5189aa11e45d0",
+              "size": 301804
+            }
+          }
+        },
+        {
+          "name": "org.apache.logging.log4j:log4j-core:2.15.0",
+          "downloads": {
+            "artifact": {
+              "path": "org/apache/logging/log4j/log4j-core/2.15.0/log4j-core-2.15.0.jar",
+              "url": "https://maven.minecraftforge.net/org/apache/logging/log4j/log4j-core/2.15.0/log4j-core-2.15.0.jar",
+              "sha1": "ba55c13d7ac2fd44df9cc8074455719a33f375b9",
+              "size": 1789769
+            }
+          }
+        },
+        {
+          "name": "org.apache.logging.log4j:log4j-slf4j18-impl:2.15.0",
+          "downloads": {
+            "artifact": {
+              "path": "org/apache/logging/log4j/log4j-slf4j18-impl/2.15.0/log4j-slf4j18-impl-2.15.0.jar",
+              "url": "https://maven.minecraftforge.net/org/apache/logging/log4j/log4j-slf4j18-impl/2.15.0/log4j-slf4j18-impl-2.15.0.jar",
+              "sha1": "88f72ad364bfc3a7cf43186fc17212f2b4bb8d97",
+              "size": 21223
+            }
+          }
+        }
+      ]
+    }
+  },
+  "1.12": {
+    "build": "1.12 b9",
+    "source": "https://archive.org/download/liteloaderinstaller/SNAPSHOT/1.12/liteloader-installer-1.12-00-SNAPSHOT.jar",
+    "archiveSha256": "e9ff387ad8b75f598cae6da367fd49d6900b64f498cce8262592f6e0fa5c1cfe",
+    "entry": "liteloader-1.12-SNAPSHOT-release.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.12-SNAPSHOT",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.12-SNAPSHOT/liteloader-1.12-SNAPSHOT.jar",
+          "url": "",
+          "sha1": "58453a5f375b0e3efe19125e73014145673eca80",
+          "size": 1687699
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --versionType ${version_type} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.12"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "url": "https://repo.maven.apache.org/maven2/"
+        }
+      ]
+    },
+    "forge": {
+      "build": "14.21.1.2387",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --tweakClass net.minecraftforge.fml.common.launcher.FMLTweaker --versionType Forge --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.12-14.21.1.2387:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.12-14.21.1.2387/forge-1.12-14.21.1.2387-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.12-14.21.1.2387/forge-1.12-14.21.1.2387-universal.jar",
+              "sha1": "9f33fece8221e20d9165e9e1d378494511ce9d06",
+              "size": 4522397
+            }
+          }
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.12",
+          "serverreq": true
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "2ea49e08b876bbd33e0a7ce75c8f371d29e1f10a"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "jline:jline:2.13",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "2d9530d0a25daffaffda7c35037b046b627bb171"
+          ],
+          "serverreq": true,
+          "clientreq": false
+        },
+        {
+          "name": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+            "25a86ccfdb6f6dfe08971f4825d0a01be83a6f2e"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "com.typesafe:config:1.2.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+            "7d7bc36df0989d72f2d5d057309675777acc528b"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+            "8c9aaeeb68487ca519411a14068e1b4d69739207"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+            "1444992390544ba3780867a13ff696a89d7d1639"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+            "1e4df76e835201c6eabd43adca89ab11f225f134"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+            "a1cbbcbde1dcc614f4253ed1aa0b320bc78d8f1d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-reflect:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+            "91ce0f0be20f4a536321724b4b3bbc6530ddcd88"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-swing_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+            "d77152691dcf5bbdb00529af37aa7d3d887b3e63"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-xml_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+            "62736b01689d56b6d09a0164b7ef9da2b0b9633d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.6",
+          "serverreq": true
+        },
+        {
+          "name": "java3d:vecmath:1.5.2",
+          "clientreq": true,
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.trove4j:trove4j:3.0.3",
+          "clientreq": true,
+          "serverreq": true
+        }
+      ]
+    }
+  },
+  "1.5.2": {
+    "build": "1.5.2",
+    "source": "https://web.archive.org/web/20170714070707id_/http://dl.liteloader.com/redist/1.5.2/liteloader-installer-1.5.2-01.jar",
+    "archiveSha256": "559dfe120933bb901d1497f66d9815532472ff7c0b8988a285a6b6d35679c61c",
+    "entry": "liteloader-1.5.2.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.5.2",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.5.2/liteloader-1.5.2.jar",
+          "url": "",
+          "sha1": "e19431519ecc9750f3f68e2ba8d0e0c9c2b161e5",
+          "size": 46870
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "${auth_player_name} ${auth_session} --gameDir ${game_directory} --assetsDir ${game_assets} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.5"
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.5"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:4.1",
+          "url": "https://repo.maven.apache.org/maven2/"
+        }
+      ]
+    }
+  },
+  "1.6.2": {
+    "build": "1.6.2",
+    "source": "https://web.archive.org/web/20170714070707id_/http://dl.liteloader.com/redist/1.6.2/liteloader-installer-1.6.2-04.jar",
+    "archiveSha256": "6a214f74388d18f80579ec4d1539d651764ad5251a9ec5763dd11e95330dacb8",
+    "entry": "liteloader-1.6.2.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.6.2",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.6.2/liteloader-1.6.2.jar",
+          "url": "",
+          "sha1": "1d53fc3065a617cf5edbc68b8bd15da97c0dce2f",
+          "size": 75151
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --session ${auth_session} --gameDir ${game_directory} --assetsDir ${game_assets} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.3"
+        },
+        {
+          "name": "lzma:lzma:0.0.1"
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.5"
+        }
+      ]
+    },
+    "forge": {
+      "build": "9.10.1.871",
+      "minecraftArguments": "--username ${auth_player_name} --session ${auth_session} --version ${version_name} --gameDir ${game_directory} --assetsDir ${game_assets} --tweakClass cpw.mods.fml.common.launcher.FMLTweaker --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.6.2-9.10.1.871:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.6.2-9.10.1.871/forge-1.6.2-9.10.1.871-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.6.2-9.10.1.871/forge-1.6.2-9.10.1.871-universal.jar",
+              "sha1": "44c26e15c34c30be9e54a7bc588d5d892a024f6f",
+              "size": 1896331
+            }
+          }
+        },
+        {
+          "serverreq": true,
+          "name": "net.minecraft:launchwrapper:1.3"
+        },
+        {
+          "serverreq": true,
+          "name": "org.ow2.asm:asm-all:4.1",
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "comment": "Important for Forge, we add this",
+          "serverreq": true,
+          "name": "org.scala-lang:scala-library:2.10.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6ba65d12cd09d441083262d6f73d2257fec7c663",
+            "65de4339eaed1c3675485fb03a3532fecfd8e8cd"
+          ],
+          "clientreq": true
+        },
+        {
+          "comment": "Important for Forge, we add this",
+          "serverreq": true,
+          "name": "org.scala-lang:scala-compiler:2.10.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "64c8b1380cc53d6850823d6e4e7ae984aa44ef9c",
+            "99fd0ffb66f3088b0cd1071315fd5eb2b2b070ff"
+          ],
+          "clientreq": true
+        },
+        {
+          "serverreq": true,
+          "name": "net.sf.jopt-simple:jopt-simple:4.5"
+        },
+        {
+          "serverreq": true,
+          "name": "lzma:lzma:0.0.1"
+        },
+        {
+          "name": "com.paulscode:codecjorbis:20101023"
+        },
+        {
+          "name": "com.paulscode:codecwav:20101023"
+        },
+        {
+          "name": "com.paulscode:libraryjavasound:20101123"
+        },
+        {
+          "name": "com.paulscode:librarylwjglopenal:20100824"
+        },
+        {
+          "name": "com.paulscode:soundsystem:20120107"
+        },
+        {
+          "name": "org.lwjgl.lwjgl:lwjgl:2.9.0"
+        },
+        {
+          "name": "org.lwjgl.lwjgl:lwjgl_util:2.9.0"
+        },
+        {
+          "name": "argo:argo:2.25_fixed"
+        },
+        {
+          "name": "org.bouncycastle:bcprov-jdk15on:1.47"
+        },
+        {
+          "name": "com.google.guava:guava:14.0"
+        },
+        {
+          "name": "org.apache.commons:commons-lang3:3.1"
+        },
+        {
+          "name": "commons-io:commons-io:2.4"
+        },
+        {
+          "name": "net.java.jinput:jinput:2.0.5"
+        },
+        {
+          "name": "net.java.jutils:jutils:1.0.0"
+        },
+        {
+          "name": "com.google.code.gson:gson:2.2.2"
+        },
+        {
+          "rules": [
+            {
+              "action": "allow"
+            },
+            {
+              "action": "disallow",
+              "os": {
+                "version": "^10\\.5\\.\\d$",
+                "name": "osx"
+              }
+            }
+          ],
+          "name": "org.lwjgl.lwjgl:lwjgl:2.9.0"
+        },
+        {
+          "rules": [
+            {
+              "action": "allow"
+            },
+            {
+              "action": "disallow",
+              "os": {
+                "version": "^10\\.5\\.\\d$",
+                "name": "osx"
+              }
+            }
+          ],
+          "name": "org.lwjgl.lwjgl:lwjgl_util:2.9.0"
+        },
+        {
+          "rules": [
+            {
+              "action": "allow"
+            },
+            {
+              "action": "disallow",
+              "os": {
+                "version": "^10\\.5\\.\\d$",
+                "name": "osx"
+              }
+            }
+          ],
+          "extract": {
+            "exclude": [
+              "META-INF/"
+            ]
+          },
+          "name": "org.lwjgl.lwjgl:lwjgl-platform:2.9.0",
+          "natives": {
+            "windows": "natives-windows",
+            "osx": "natives-osx",
+            "linux": "natives-linux"
+          }
+        },
+        {
+          "rules": [
+            {
+              "action": "allow",
+              "os": {
+                "version": "^10\\.5\\.\\d$",
+                "name": "osx"
+              }
+            }
+          ],
+          "name": "org.lwjgl.lwjgl:lwjgl:2.9.1-nightly-20130708-debug3"
+        },
+        {
+          "rules": [
+            {
+              "action": "allow",
+              "os": {
+                "version": "^10\\.5\\.\\d$",
+                "name": "osx"
+              }
+            }
+          ],
+          "name": "org.lwjgl.lwjgl:lwjgl_util:2.9.1-nightly-20130708-debug3"
+        },
+        {
+          "rules": [
+            {
+              "action": "allow",
+              "os": {
+                "version": "^10\\.5\\.\\d$",
+                "name": "osx"
+              }
+            }
+          ],
+          "extract": {
+            "exclude": [
+              "META-INF/"
+            ]
+          },
+          "name": "org.lwjgl.lwjgl:lwjgl-platform:2.9.1-nightly-20130708-debug3",
+          "natives": {
+            "windows": "natives-windows",
+            "osx": "natives-osx",
+            "linux": "natives-linux"
+          }
+        },
+        {
+          "extract": {
+            "exclude": [
+              "META-INF/"
+            ]
+          },
+          "name": "net.java.jinput:jinput-platform:2.0.5",
+          "natives": {
+            "windows": "natives-windows",
+            "osx": "natives-osx",
+            "linux": "natives-linux"
+          }
+        }
+      ]
+    }
+  },
+  "1.6.4": {
+    "build": "1.6.4",
+    "source": "https://web.archive.org/web/20170714070707id_/http://dl.liteloader.com/redist/1.6.4/liteloader-installer-1.6.4-01.jar",
+    "archiveSha256": "78b3a8ab64b524159bea6f95d5da1e334f470a49d2401b83c87540446cf542d6",
+    "entry": "liteloader-1.6.4.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.6.4",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.6.4/liteloader-1.6.4.jar",
+          "url": "",
+          "sha1": "483161433901e1094c7deb8e5460446c3438058e",
+          "size": 86442
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --session ${auth_session} --version ${version_name} --gameDir ${game_directory} --assetsDir ${game_assets} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.8"
+        },
+        {
+          "name": "lzma:lzma:0.0.1"
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.5"
+        }
+      ]
+    },
+    "forge": {
+      "build": "9.11.1.1345",
+      "minecraftArguments": "--username ${auth_player_name} --session ${auth_session} --version ${version_name} --gameDir ${game_directory} --assetsDir ${game_assets} --tweakClass cpw.mods.fml.common.launcher.FMLTweaker --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.6.4-9.11.1.1345:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.6.4-9.11.1.1345/forge-1.6.4-9.11.1.1345-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.6.4-9.11.1.1345/forge-1.6.4-9.11.1.1345-universal.jar",
+              "sha1": "eb9d954c8d057fa1768acaa40a35b864ad05c58b",
+              "size": 2014260
+            }
+          }
+        },
+        {
+          "serverreq": true,
+          "name": "net.minecraft:launchwrapper:1.8"
+        },
+        {
+          "serverreq": true,
+          "name": "org.ow2.asm:asm-all:4.1",
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "comment": "Important for Forge, we add this",
+          "serverreq": true,
+          "name": "org.scala-lang:scala-library:2.10.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6ba65d12cd09d441083262d6f73d2257fec7c663",
+            "65de4339eaed1c3675485fb03a3532fecfd8e8cd"
+          ],
+          "clientreq": true
+        },
+        {
+          "comment": "Important for Forge, we add this",
+          "serverreq": true,
+          "name": "org.scala-lang:scala-compiler:2.10.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "64c8b1380cc53d6850823d6e4e7ae984aa44ef9c",
+            "99fd0ffb66f3088b0cd1071315fd5eb2b2b070ff"
+          ],
+          "clientreq": true
+        },
+        {
+          "serverreq": true,
+          "name": "lzma:lzma:0.0.1"
+        },
+        {
+          "serverreq": true,
+          "name": "net.sf.jopt-simple:jopt-simple:4.5"
+        },
+        {
+          "name": "com.paulscode:codecjorbis:20101023"
+        },
+        {
+          "name": "com.paulscode:codecwav:20101023"
+        },
+        {
+          "name": "com.paulscode:libraryjavasound:20101123"
+        },
+        {
+          "name": "com.paulscode:librarylwjglopenal:20100824"
+        },
+        {
+          "name": "com.paulscode:soundsystem:20120107"
+        },
+        {
+          "name": "argo:argo:2.25_fixed"
+        },
+        {
+          "name": "org.bouncycastle:bcprov-jdk15on:1.47"
+        },
+        {
+          "name": "com.google.guava:guava:14.0"
+        },
+        {
+          "name": "org.apache.commons:commons-lang3:3.1"
+        },
+        {
+          "name": "commons-io:commons-io:2.4"
+        },
+        {
+          "name": "net.java.jinput:jinput:2.0.5"
+        },
+        {
+          "name": "net.java.jutils:jutils:1.0.0"
+        },
+        {
+          "name": "com.google.code.gson:gson:2.2.2"
+        },
+        {
+          "rules": [
+            {
+              "action": "allow"
+            },
+            {
+              "action": "disallow",
+              "os": {
+                "version": "^10\\.5\\.\\d$",
+                "name": "osx"
+              }
+            }
+          ],
+          "name": "org.lwjgl.lwjgl:lwjgl:2.9.0"
+        },
+        {
+          "rules": [
+            {
+              "action": "allow"
+            },
+            {
+              "action": "disallow",
+              "os": {
+                "version": "^10\\.5\\.\\d$",
+                "name": "osx"
+              }
+            }
+          ],
+          "name": "org.lwjgl.lwjgl:lwjgl_util:2.9.0"
+        },
+        {
+          "rules": [
+            {
+              "action": "allow"
+            },
+            {
+              "action": "disallow",
+              "os": {
+                "version": "^10\\.5\\.\\d$",
+                "name": "osx"
+              }
+            }
+          ],
+          "extract": {
+            "exclude": [
+              "META-INF/"
+            ]
+          },
+          "name": "org.lwjgl.lwjgl:lwjgl-platform:2.9.0",
+          "natives": {
+            "windows": "natives-windows",
+            "osx": "natives-osx",
+            "linux": "natives-linux"
+          }
+        },
+        {
+          "rules": [
+            {
+              "action": "allow",
+              "os": {
+                "version": "^10\\.5\\.\\d$",
+                "name": "osx"
+              }
+            }
+          ],
+          "name": "org.lwjgl.lwjgl:lwjgl:2.9.1-nightly-20130708-debug3"
+        },
+        {
+          "rules": [
+            {
+              "action": "allow",
+              "os": {
+                "version": "^10\\.5\\.\\d$",
+                "name": "osx"
+              }
+            }
+          ],
+          "name": "org.lwjgl.lwjgl:lwjgl_util:2.9.1-nightly-20130708-debug3"
+        },
+        {
+          "rules": [
+            {
+              "action": "allow",
+              "os": {
+                "version": "^10\\.5\\.\\d$",
+                "name": "osx"
+              }
+            }
+          ],
+          "extract": {
+            "exclude": [
+              "META-INF/"
+            ]
+          },
+          "name": "org.lwjgl.lwjgl:lwjgl-platform:2.9.1-nightly-20130708-debug3",
+          "natives": {
+            "windows": "natives-windows",
+            "osx": "natives-osx",
+            "linux": "natives-linux"
+          }
+        },
+        {
+          "extract": {
+            "exclude": [
+              "META-INF/"
+            ]
+          },
+          "name": "net.java.jinput:jinput-platform:2.0.5",
+          "natives": {
+            "windows": "natives-windows",
+            "osx": "natives-osx",
+            "linux": "natives-linux"
+          }
+        }
+      ]
+    }
+  },
+  "1.7.10": {
+    "build": "1.7.10",
+    "source": "https://web.archive.org/web/20170714070707id_/http://dl.liteloader.com/redist/1.7.10/liteloader-installer-1.7.10-04.jar",
+    "archiveSha256": "0fd2b2576a82bf010a23750f672699ff666a17e9ad9bebc47d01c1e0d9dc8481",
+    "entry": "liteloader-1.7.10.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.7.10",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.7.10/liteloader-1.7.10.jar",
+          "url": "",
+          "sha1": "0b75e409003b6b4954afed9ef673dbdc7da6b734",
+          "size": 533903
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userProperties ${user_properties} --userType ${user_type} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.11"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "com.google.guava:guava:16.0"
+        }
+      ]
+    },
+    "forge": {
+      "build": "10.13.4.1614-1.7.10",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userProperties ${user_properties} --userType ${user_type} --tweakClass cpw.mods.fml.common.launcher.FMLTweaker --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.7.10-10.13.4.1614-1.7.10:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/forge-1.7.10-10.13.4.1614-1.7.10-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/forge-1.7.10-10.13.4.1614-1.7.10-universal.jar",
+              "sha1": "25fd97f72beca728112256938e03e8105b1b78cc",
+              "size": 3018833
+            }
+          }
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.12",
+          "serverreq": true
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "serverreq": true,
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+            "25a86ccfdb6f6dfe08971f4825d0a01be83a6f2e"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "com.typesafe:config:1.2.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+            "7d7bc36df0989d72f2d5d057309675777acc528b"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+            "8c9aaeeb68487ca519411a14068e1b4d69739207"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+            "1444992390544ba3780867a13ff696a89d7d1639"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+            "1e4df76e835201c6eabd43adca89ab11f225f134"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+            "a1cbbcbde1dcc614f4253ed1aa0b320bc78d8f1d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-reflect:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+            "91ce0f0be20f4a536321724b4b3bbc6530ddcd88"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-swing_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+            "d77152691dcf5bbdb00529af37aa7d3d887b3e63"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-xml_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+            "62736b01689d56b6d09a0164b7ef9da2b0b9633d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.5",
+          "serverreq": true
+        },
+        {
+          "name": "com.google.guava:guava:17.0",
+          "serverreq": true
+        },
+        {
+          "name": "org.apache.commons:commons-lang3:3.3.2",
+          "serverreq": true
+        }
+      ]
+    }
+  },
+  "1.7.2": {
+    "build": "1.7.2",
+    "source": "https://web.archive.org/web/20170714070707id_/http://dl.liteloader.com/redist/1.7.2/liteloader-installer-1.7.2-04.jar",
+    "archiveSha256": "7cfcedbcada2515eb45441df093913a5b5540fc0611990888897068d72d19aeb",
+    "entry": "liteloader-1.7.2.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.7.2",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.7.2/liteloader-1.7.2.jar",
+          "url": "",
+          "sha1": "ce3ccfc49f9604b042479ace41cec059f9e2a4b4",
+          "size": 277968
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${game_assets} --uuid ${auth_uuid} --accessToken ${auth_access_token} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.9"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:4.1",
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.5"
+        }
+      ]
+    },
+    "forge": {
+      "build": "10.12.2.1161-mc172",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${game_assets} --uuid ${auth_uuid} --accessToken ${auth_access_token} --tweakClass cpw.mods.fml.common.launcher.FMLTweaker --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.7.2-10.12.2.1161-mc172:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.7.2-10.12.2.1161-mc172/forge-1.7.2-10.12.2.1161-mc172-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.7.2-10.12.2.1161-mc172/forge-1.7.2-10.12.2.1161-mc172-universal.jar",
+              "sha1": "dc605be1c334827177041ec20b38ef2b853d918f",
+              "size": 2573679
+            }
+          }
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.9",
+          "serverreq": true
+        },
+        {
+          "name": "org.ow2.asm:asm-all:4.1",
+          "serverreq": true,
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.10.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6ba65d12cd09d441083262d6f73d2257fec7c663",
+            "65de4339eaed1c3675485fb03a3532fecfd8e8cd"
+          ],
+          "comment": "Important for FML, we add this",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.10.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "64c8b1380cc53d6850823d6e4e7ae984aa44ef9c",
+            "99fd0ffb66f3088b0cd1071315fd5eb2b2b070ff"
+          ],
+          "comment": "Important for FML, we add this",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "java3d:vecmath:1.3.1"
+        },
+        {
+          "name": "net.sf.trove4j:trove4j:3.0.3"
+        },
+        {
+          "name": "com.ibm.icu:icu4j-core-mojang:51.2"
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.5",
+          "serverreq": true
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "serverreq": true
+        },
+        {
+          "name": "com.paulscode:codecjorbis:20101023"
+        },
+        {
+          "name": "com.paulscode:codecwav:20101023"
+        },
+        {
+          "name": "com.paulscode:libraryjavasound:20101123"
+        },
+        {
+          "name": "com.paulscode:librarylwjglopenal:20100824"
+        },
+        {
+          "name": "com.paulscode:soundsystem:20120107"
+        },
+        {
+          "name": "io.netty:netty-all:4.0.10.Final"
+        },
+        {
+          "name": "com.google.guava:guava:15.0"
+        },
+        {
+          "name": "org.apache.commons:commons-lang3:3.1"
+        },
+        {
+          "name": "commons-io:commons-io:2.4"
+        },
+        {
+          "name": "net.java.jinput:jinput:2.0.5"
+        },
+        {
+          "name": "net.java.jutils:jutils:1.0.0"
+        },
+        {
+          "name": "com.google.code.gson:gson:2.2.4"
+        },
+        {
+          "name": "com.mojang:authlib:1.3"
+        },
+        {
+          "name": "org.apache.logging.log4j:log4j-api:2.0-beta9"
+        },
+        {
+          "name": "org.apache.logging.log4j:log4j-core:2.0-beta9"
+        },
+        {
+          "name": "org.lwjgl.lwjgl:lwjgl:2.9.0",
+          "rules": [
+            {
+              "action": "allow"
+            },
+            {
+              "action": "disallow",
+              "os": {
+                "name": "osx"
+              }
+            }
+          ]
+        },
+        {
+          "name": "org.lwjgl.lwjgl:lwjgl_util:2.9.0",
+          "rules": [
+            {
+              "action": "allow"
+            },
+            {
+              "action": "disallow",
+              "os": {
+                "name": "osx"
+              }
+            }
+          ]
+        },
+        {
+          "name": "org.lwjgl.lwjgl:lwjgl-platform:2.9.0",
+          "rules": [
+            {
+              "action": "allow"
+            },
+            {
+              "action": "disallow",
+              "os": {
+                "name": "osx"
+              }
+            }
+          ],
+          "natives": {
+            "linux": "natives-linux",
+            "windows": "natives-windows"
+          },
+          "extract": {
+            "exclude": [
+              "META-INF/"
+            ]
+          }
+        },
+        {
+          "name": "org.lwjgl.lwjgl:lwjgl:2.9.1-nightly-20131017",
+          "rules": [
+            {
+              "action": "allow",
+              "os": {
+                "name": "osx"
+              }
+            }
+          ]
+        },
+        {
+          "name": "org.lwjgl.lwjgl:lwjgl_util:2.9.1-nightly-20131017",
+          "rules": [
+            {
+              "action": "allow",
+              "os": {
+                "name": "osx"
+              }
+            }
+          ]
+        },
+        {
+          "name": "org.lwjgl.lwjgl:lwjgl-platform:2.9.1-nightly-20131017",
+          "rules": [
+            {
+              "action": "allow",
+              "os": {
+                "name": "osx"
+              }
+            }
+          ],
+          "natives": {
+            "osx": "natives-osx"
+          },
+          "extract": {
+            "exclude": [
+              "META-INF/"
+            ]
+          }
+        },
+        {
+          "name": "net.java.jinput:jinput-platform:2.0.5",
+          "natives": {
+            "linux": "natives-linux",
+            "windows": "natives-windows",
+            "osx": "natives-osx"
+          },
+          "extract": {
+            "exclude": [
+              "META-INF/"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "1.8.9": {
+    "build": "1.8.9-SNAPSHOT",
+    "source": "https://web.archive.org/web/20170714070707id_/http://jenkins.liteloader.com/job/LiteLoaderInstaller%201.8.9/lastSuccessfulBuild/artifact/build/libs/liteloader-installer-1.8.9-00-SNAPSHOT.jar",
+    "archiveSha256": "273f6c8de6d07698017bcfd9cdc4f61e25b30210bf6abbfd9f0c3392b4286cf2",
+    "entry": "liteloader-1.8.9-SNAPSHOT-release.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.8.9-SNAPSHOT",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.8.9-SNAPSHOT/liteloader-1.8.9-SNAPSHOT.jar",
+          "url": "",
+          "sha1": "ba18ae3974825642845ef4891e72fe96644f5db0",
+          "size": 1280555
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userProperties ${user_properties} --userType ${user_type} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.12"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "url": "https://repo.maven.apache.org/maven2/"
+        }
+      ]
+    },
+    "forge": {
+      "build": "11.15.1.2318-1.8.9",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userProperties ${user_properties} --userType ${user_type} --tweakClass net.minecraftforge.fml.common.launcher.FMLTweaker --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.8.9-11.15.1.2318-1.8.9:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.8.9-11.15.1.2318-1.8.9/forge-1.8.9-11.15.1.2318-1.8.9-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.8.9-11.15.1.2318-1.8.9/forge-1.8.9-11.15.1.2318-1.8.9-universal.jar",
+              "sha1": "beda619c465af293e63952dd573c137c17c0a4cd",
+              "size": 3805686
+            }
+          }
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.12",
+          "serverreq": true
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "serverreq": true,
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "jline:jline:2.13",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "2d9530d0a25daffaffda7c35037b046b627bb171"
+          ],
+          "serverreq": true,
+          "clientreq": false
+        },
+        {
+          "name": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+            "25a86ccfdb6f6dfe08971f4825d0a01be83a6f2e"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "com.typesafe:config:1.2.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+            "7d7bc36df0989d72f2d5d057309675777acc528b"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+            "8c9aaeeb68487ca519411a14068e1b4d69739207"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+            "1444992390544ba3780867a13ff696a89d7d1639"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+            "1e4df76e835201c6eabd43adca89ab11f225f134"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+            "a1cbbcbde1dcc614f4253ed1aa0b320bc78d8f1d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-reflect:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+            "91ce0f0be20f4a536321724b4b3bbc6530ddcd88"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-swing_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+            "d77152691dcf5bbdb00529af37aa7d3d887b3e63"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-xml_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+            "62736b01689d56b6d09a0164b7ef9da2b0b9633d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.6",
+          "serverreq": true
+        },
+        {
+          "name": "java3d:vecmath:1.5.2",
+          "clientreq": true,
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.trove4j:trove4j:3.0.3",
+          "clientreq": true,
+          "serverreq": true
+        }
+      ]
+    }
+  },
+  "1.8": {
+    "build": "1.8",
+    "source": "https://web.archive.org/web/20170714070707id_/http://dl.liteloader.com/redist/1.8.0/liteloader-installer-1.8.0-00.jar",
+    "archiveSha256": "7959b2f9ca689f61efeeb204b3a30ad9e487d0c8ed962afcea588f1fefc11906",
+    "entry": "liteloader-1.8.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.8",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.8/liteloader-1.8.jar",
+          "url": "",
+          "sha1": "02bd2fc82506f36951ba612db3cf44fbe4da9158",
+          "size": 666286
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userProperties ${user_properties} --userType ${user_type} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.11"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "url": "https://repo.maven.apache.org/maven2/"
+        }
+      ]
+    },
+    "forge": {
+      "build": "11.14.4.1563",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userProperties ${user_properties} --userType ${user_type} --tweakClass net.minecraftforge.fml.common.launcher.FMLTweaker --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.8-11.14.4.1563:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.8-11.14.4.1563/forge-1.8-11.14.4.1563-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.8-11.14.4.1563/forge-1.8-11.14.4.1563-universal.jar",
+              "sha1": "ea2ecd939c063e753552364a2171efb7704e94a7",
+              "size": 3453113
+            }
+          }
+        },
+        {
+          "comment": "Force the downgrade on dedicated server to match client. Netty bug: https://github.com/MinecraftForge/MinecraftForge/issues/1848",
+          "name": "io.netty:netty-all:4.0.15.Final",
+          "serverreq": true
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.12",
+          "serverreq": true
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "serverreq": true,
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+            "25a86ccfdb6f6dfe08971f4825d0a01be83a6f2e"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "com.typesafe:config:1.2.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+            "7d7bc36df0989d72f2d5d057309675777acc528b"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+            "8c9aaeeb68487ca519411a14068e1b4d69739207"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+            "1444992390544ba3780867a13ff696a89d7d1639"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+            "1e4df76e835201c6eabd43adca89ab11f225f134"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+            "a1cbbcbde1dcc614f4253ed1aa0b320bc78d8f1d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-reflect:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+            "91ce0f0be20f4a536321724b4b3bbc6530ddcd88"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-swing_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+            "d77152691dcf5bbdb00529af37aa7d3d887b3e63"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-xml_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+            "62736b01689d56b6d09a0164b7ef9da2b0b9633d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.5",
+          "serverreq": true
+        }
+      ]
+    }
+  },
+  "1.9.4": {
+    "build": "1.9.4",
+    "source": "https://archive.org/download/liteloaderinstaller/liteloader-installer-1.9.4-00.jar",
+    "archiveSha256": "905184b6830e0081876754a26558785b254e158b86059755a059c5075e6259e0",
+    "entry": "liteloader-1.9.4-release.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.9.4",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.9.4/liteloader-1.9.4.jar",
+          "url": "",
+          "sha1": "00579b466fd7533fba0399cfb1731bd4f41e31cc",
+          "size": 1404060
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --versionType ${version_type} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.12"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "url": "https://repo.maven.apache.org/maven2/"
+        }
+      ]
+    },
+    "forge": {
+      "build": "12.17.0.2317-1.9.4",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --tweakClass net.minecraftforge.fml.common.launcher.FMLTweaker --versionType Forge --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.9.4-12.17.0.2317-1.9.4:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.9.4-12.17.0.2317-1.9.4/forge-1.9.4-12.17.0.2317-1.9.4-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.9.4-12.17.0.2317-1.9.4/forge-1.9.4-12.17.0.2317-1.9.4-universal.jar",
+              "sha1": "c6ad3066d8a6ec4011a32c17787e1440de618857",
+              "size": 4047247
+            }
+          }
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.12",
+          "serverreq": true
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "serverreq": true,
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "jline:jline:2.13",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "2d9530d0a25daffaffda7c35037b046b627bb171"
+          ],
+          "serverreq": true,
+          "clientreq": false
+        },
+        {
+          "name": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+            "25a86ccfdb6f6dfe08971f4825d0a01be83a6f2e"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "com.typesafe:config:1.2.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+            "7d7bc36df0989d72f2d5d057309675777acc528b"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+            "8c9aaeeb68487ca519411a14068e1b4d69739207"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+            "1444992390544ba3780867a13ff696a89d7d1639"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+            "1e4df76e835201c6eabd43adca89ab11f225f134"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+            "a1cbbcbde1dcc614f4253ed1aa0b320bc78d8f1d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-reflect:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+            "91ce0f0be20f4a536321724b4b3bbc6530ddcd88"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-swing_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+            "d77152691dcf5bbdb00529af37aa7d3d887b3e63"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-xml_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+            "62736b01689d56b6d09a0164b7ef9da2b0b9633d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.6",
+          "serverreq": true
+        },
+        {
+          "name": "java3d:vecmath:1.5.2",
+          "clientreq": true,
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.trove4j:trove4j:3.0.3",
+          "clientreq": true,
+          "serverreq": true
+        }
+      ]
+    }
+  },
+  "1.9": {
+    "build": "1.9 b23",
+    "source": "https://archive.org/download/liteloaderinstaller/liteloader-installer-1.9.0-00-SNAPSHOT.jar",
+    "archiveSha256": "375e7dc63d3fe2d28263c4e725d74d144ff71ad6e3a9e5901bc67980641fea0d",
+    "entry": "liteloader-1.9-SNAPSHOT-release.jar",
+    "runtime": {
+      "name": "com.mumfrey:liteloader:1.9-SNAPSHOT",
+      "downloads": {
+        "artifact": {
+          "path": "com/mumfrey/liteloader/1.9-SNAPSHOT/liteloader-1.9-SNAPSHOT.jar",
+          "url": "",
+          "sha1": "750390ec4e4bdd29be825918f5c8771f69f40755",
+          "size": 1380321
+        }
+      }
+    },
+    "standalone": {
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --versionType ${version_type} --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraft:launchwrapper:1.12"
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "url": "https://repo.maven.apache.org/maven2/"
+        }
+      ]
+    },
+    "forge": {
+      "build": "12.16.1.1887",
+      "minecraftArguments": "--username ${auth_player_name} --version ${version_name} --gameDir ${game_directory} --assetsDir ${assets_root} --assetIndex ${assets_index_name} --uuid ${auth_uuid} --accessToken ${auth_access_token} --userType ${user_type} --tweakClass net.minecraftforge.fml.common.launcher.FMLTweaker --versionType Forge --tweakClass com.mumfrey.liteloader.launch.LiteLoaderTweaker",
+      "libraries": [
+        {
+          "name": "net.minecraftforge:forge:1.9-12.16.1.1887:universal",
+          "downloads": {
+            "artifact": {
+              "path": "net/minecraftforge/forge/1.9-12.16.1.1887/forge-1.9-12.16.1.1887-universal.jar",
+              "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.9-12.16.1.1887/forge-1.9-12.16.1.1887-universal.jar",
+              "sha1": "2fb97de2462a3fbff35ad8de3cb82e075357b65a",
+              "size": 3896237
+            }
+          }
+        },
+        {
+          "comment": "Force the downgrade on dedicated server to match client. Netty bug: https://github.com/MinecraftForge/MinecraftForge/issues/1848",
+          "name": "io.netty:netty-all:4.0.23.Final",
+          "serverreq": true
+        },
+        {
+          "name": "net.minecraft:launchwrapper:1.12",
+          "serverreq": true
+        },
+        {
+          "name": "org.ow2.asm:asm-all:5.0.3",
+          "serverreq": true,
+          "url": "https://repo.maven.apache.org/maven2/"
+        },
+        {
+          "name": "jline:jline:2.13",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "2d9530d0a25daffaffda7c35037b046b627bb171"
+          ],
+          "serverreq": true,
+          "clientreq": false
+        },
+        {
+          "name": "com.typesafe.akka:akka-actor_2.11:2.3.3",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "ed62e9fc709ca0f2ff1a3220daa8b70a2870078e",
+            "25a86ccfdb6f6dfe08971f4825d0a01be83a6f2e"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "com.typesafe:config:1.2.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f771f71fdae3df231bcd54d5ca2d57f0bf93f467",
+            "7d7bc36df0989d72f2d5d057309675777acc528b"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-actors-migration_2.11:1.1.0",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "dfa8bc42b181d5b9f1a5dd147f8ae308b893eb6f",
+            "8c9aaeeb68487ca519411a14068e1b4d69739207"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-compiler:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "56ea2e6c025e0821f28d73ca271218b8dd04926a",
+            "1444992390544ba3780867a13ff696a89d7d1639"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-library_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang.plugins:scala-continuations-plugin_2.11.1:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-library:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "0e11da23da3eabab9f4777b9220e60d44c1aab6a",
+            "1e4df76e835201c6eabd43adca89ab11f225f134"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-parser-combinators_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "f05d7345bf5a58924f2837c6c1f4d73a938e1ff0",
+            "a1cbbcbde1dcc614f4253ed1aa0b320bc78d8f1d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-reflect:2.11.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "6580347e61cc7f8e802941e7fde40fa83b8badeb",
+            "91ce0f0be20f4a536321724b4b3bbc6530ddcd88"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-swing_2.11:1.0.1",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "b1cdd92bd47b1e1837139c1c53020e86bb9112ae",
+            "d77152691dcf5bbdb00529af37aa7d3d887b3e63"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "org.scala-lang:scala-xml_2.11:1.0.2",
+          "url": "https://maven.minecraftforge.net/",
+          "checksums": [
+            "7a80ec00aec122fba7cd4e0d4cdd87ff7e4cb6d0",
+            "62736b01689d56b6d09a0164b7ef9da2b0b9633d"
+          ],
+          "serverreq": true,
+          "clientreq": true
+        },
+        {
+          "name": "lzma:lzma:0.0.1",
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.jopt-simple:jopt-simple:4.6",
+          "serverreq": true
+        },
+        {
+          "name": "java3d:vecmath:1.5.2",
+          "clientreq": true,
+          "serverreq": true
+        },
+        {
+          "name": "net.sf.trove4j:trove4j:3.0.3",
+          "clientreq": true,
+          "serverreq": true
+        }
+      ]
+    }
+  }
+}

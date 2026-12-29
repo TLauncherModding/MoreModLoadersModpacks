@@ -1,5 +1,6 @@
 package com.asbestosstar.moremodloadersmodpacks.mixin;
 
+import com.asbestosstar.moremodloadersmodpacks.liteloader.LiteLoaderProfiles;
 import com.asbestosstar.moremodloadersmodpacks.osirus.OsirusProfiles;
 import com.asbestosstar.moremodloadersmodpacks.legacyjar.LegacyRecipes;
 import com.asbestosstar.moremodloadersmodpacks.wloader.WLoaderProfiles;
@@ -43,6 +44,7 @@ public abstract class MoreLoadersModpackCreationMixin {
     @Shadow protected EditorCheckBox optimizationFPSBox;
 
     @Unique private final java.util.Map<LegacyRecipes.Loader, List<GameVersionDTO>> moreloaders$legacyGames = new java.util.EnumMap<>(LegacyRecipes.Loader.class);
+    @Unique private final java.util.Map<LiteLoaderProfiles.Loader, List<GameVersionDTO>> moreloaders$liteGames = new java.util.EnumMap<>(LiteLoaderProfiles.Loader.class);
     @Unique private volatile java.util.Map<String, String> moreloaders$featureCreepBuilds = java.util.Map.of();
     @Unique private List<GameVersionDTO> moreloaders$featureCreepGames = List.of();
     @Unique private List<GameVersionDTO> moreloaders$osirusGames = List.of();
@@ -97,7 +99,11 @@ public abstract class MoreLoadersModpackCreationMixin {
                 moreloaders$publish(WLoaderProfiles.LOADER_ID, WLoaderProfiles.DTO_ID, WLoaderProfiles.catalog(catalog));
                 var vanilla = NilLoaderProfiles.catalog(catalog);
                 moreloaders$publish(OsirusProfiles.LOADER_ID, OsirusProfiles.DTO_ID, OsirusProfiles.catalog(vanilla));
+                for (var loader : LiteLoaderProfiles.Loader.values()) {
+                    moreloaders$publish(loader.id, loader.dtoId, LiteLoaderProfiles.catalog(loader, vanilla));
+                }
                 for (var loader : LegacyRecipes.Loader.values()) {
+                    if (loader == LegacyRecipes.Loader.LITELOADER) continue;
                     if (loader != LegacyRecipes.Loader.FORGE) moreloaders$publish(loader.id, loader.dtoId, LegacyRecipes.games(loader, vanilla));
                 }
                 var ids = catalog.stream().map(VersionSyncInfo::getID).toList();
@@ -129,7 +135,9 @@ public abstract class MoreLoadersModpackCreationMixin {
         }).toList();
         SwingUtilities.invokeLater(() -> {
             var legacy = LegacyRecipes.loader(id);
-            if (legacy != null) moreloaders$legacyGames.put(legacy, games);
+            var lite = LiteLoaderProfiles.loader(id);
+            if (lite != null) moreloaders$liteGames.put(lite, games);
+            else if (legacy != null) moreloaders$legacyGames.put(legacy, games);
             else if (RiftVersions.LOADER_ID.equals(id)) moreloaders$riftGames = games;
             else if (WLoaderProfiles.LOADER_ID.equals(id)) moreloaders$wloaderGames = games;
             else if (OsirusProfiles.LOADER_ID.equals(id)) moreloaders$osirusGames = games;
@@ -173,6 +181,24 @@ public abstract class MoreLoadersModpackCreationMixin {
     @Inject(method = "getGameVersionsFields", at = @At("HEAD"), cancellable = true)
     private void moreloaders$setGames(NameIdDTO loader, VersionSyncInfo previous, CallbackInfo ci) {
         if (loader == null) return;
+        var lite = LiteLoaderProfiles.loader(loader.getName());
+        if (lite != null) {
+            var games = moreloaders$liteGames.getOrDefault(lite, List.of());
+            gameVersions.setModel(new DefaultComboBoxModel<>(games.toArray(GameVersionDTO[]::new)));
+            if (previous != null) for (var game : games) {
+                if (LiteLoaderProfiles.sharedId(lite, game.getName()).equals(previous.getID())) {
+                    gameVersions.setSelectedItem(game);
+                    break;
+                }
+            }
+            moreloaders$setLiteBuild(lite, (GameVersionDTO) gameVersions.getSelectedItem());
+            tlskinCapeModBox.setSelected(false);
+            optimizationFPSBox.setSelected(false);
+            tlskinCapeModBox.setEnabled(false);
+            optimizationFPSBox.setEnabled(false);
+            ci.cancel();
+            return;
+        }
         var legacy = LegacyRecipes.instanceLoader(loader.getName(), loader.getId());
         if (legacy != null) {
             var games = moreloaders$legacyGames.getOrDefault(legacy, List.of());
@@ -238,6 +264,20 @@ public abstract class MoreLoadersModpackCreationMixin {
     }
 
     @Unique
+    private void moreloaders$setLiteBuild(LiteLoaderProfiles.Loader loader, GameVersionDTO game) {
+        var model = new DefaultComboBoxModel<MinecraftVersionDTO>();
+        boolean supported = game != null && LiteLoaderProfiles.supports(loader, game.getName());
+        if (supported) {
+            var build = new MinecraftVersionDTO();
+            build.setId(loader.dtoId);
+            build.setName(LiteLoaderProfiles.build(loader, game.getName()));
+            model.addElement(build);
+        }
+        versionNameValue.setModel(model);
+        create.setEnabled(supported);
+    }
+
+    @Unique
     private void moreloaders$setOsirusBuild(GameVersionDTO game) {
         var model = new DefaultComboBoxModel<MinecraftVersionDTO>();
         boolean supported = game != null && OsirusProfiles.supports(game.getName());
@@ -273,6 +313,8 @@ public abstract class MoreLoadersModpackCreationMixin {
     @Unique
     private boolean moreloaders$skipCatalog(GameVersionDTO game) {
         if (moreloaders$historicalForge(game)) return true;
+        if (minecraftLoaderTypes.getSelectedItem() instanceof NameIdDTO type && LiteLoaderProfiles.loader(type.getName()) != null) return true;
+        if (game != null && moreloaders$liteGames.values().stream().anyMatch(list -> list.stream().anyMatch(candidate -> candidate == game))) return true;
         if (minecraftLoaderTypes.getSelectedItem() instanceof NameIdDTO type && LegacyRecipes.instanceLoader(type.getName(), type.getId()) != null) return true;
         if (game != null && moreloaders$legacyGames.values().stream().anyMatch(list -> list.stream().anyMatch(candidate -> candidate == game))) return true;
         return moreloaders$selected(OsirusProfiles.LOADER_ID) || moreloaders$selected(M3LProfiles.LOADER_ID) || moreloaders$selected(WLoaderProfiles.LOADER_ID) || moreloaders$selected(NilLoaderProfiles.LOADER_ID) || moreloaders$selected(RiftVersions.LOADER_ID) || moreloaders$selected(PlexusProfiles.LOADER_ID) || moreloaders$selected(FeatureCreepProfiles.LOADER_ID)
@@ -292,7 +334,9 @@ public abstract class MoreLoadersModpackCreationMixin {
         SwingUtilities.invokeLater(() -> {
             if (gameVersions.getSelectedItem() != game) return;
             var legacy = minecraftLoaderTypes.getSelectedItem() instanceof NameIdDTO type ? LegacyRecipes.instanceLoader(type.getName(), type.getId()) : null;
-            if (moreloaders$historicalForge(game)) {
+            var lite = minecraftLoaderTypes.getSelectedItem() instanceof NameIdDTO selected ? LiteLoaderProfiles.loader(selected.getName()) : null;
+            if (lite != null) moreloaders$setLiteBuild(lite, game);
+            else if (moreloaders$historicalForge(game)) {
                 tlskinCapeModBox.setSelected(false);
                 optimizationFPSBox.setSelected(false);
                 tlskinCapeModBox.setEnabled(false);

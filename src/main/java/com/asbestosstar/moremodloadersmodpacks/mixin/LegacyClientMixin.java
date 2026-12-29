@@ -1,5 +1,6 @@
 package com.asbestosstar.moremodloadersmodpacks.mixin;
 
+import com.asbestosstar.moremodloadersmodpacks.liteloader.LiteLoaderLaunch;
 import com.asbestosstar.moremodloadersmodpacks.legacyjar.LegacyLaunch;
 import java.io.File;
 import java.io.IOException;
@@ -20,9 +21,10 @@ public abstract class LegacyClientMixin {
     private Collection<File> moreloaders$legacyClient(CompleteVersion version, OS os, File base)
             throws MinecraftException {
         try {
-            return LegacyLaunch.classPath(version, MinecraftUtil.buildWorkingPath(), version.getClassPath(os, base));
+            var root = MinecraftUtil.buildWorkingPath();
+            return LiteLoaderLaunch.classPath(version, root, LegacyLaunch.classPath(version, root, version.getClassPath(os, base)));
         } catch (IOException e) {
-            throw new MinecraftException("Could not prepare the legacy Minecraft client", "download-jar", e);
+            throw new MinecraftException("Could not prepare the legacy Minecraft launch classpath", "download-jar", e);
         }
     }
 }
