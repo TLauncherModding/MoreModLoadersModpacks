@@ -1,7 +1,7 @@
 # VibeSolaris Plan
-title: Install the rebuilt TLauncher mod
-revision: 96
+title: Keep exported loader IDs portable
+revision: 121
 state: accepted
 
 tasks:
-1|0|-|running|Copy the rebuilt JAR into TLauncher’s starter/mods folder and verify it matches byte for byte
+1|0|-|running|Check persisted loader IDs and backup references, fix any mod-specific prefixes while preserving old imports, and verify with regression tests

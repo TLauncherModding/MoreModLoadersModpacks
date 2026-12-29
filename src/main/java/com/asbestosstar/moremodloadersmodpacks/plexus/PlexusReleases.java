@@ -61,6 +61,31 @@ final class PlexusReleases {
         } finally { Files.deleteIfExists(partial); }
     }
 
+    static synchronized Release exact(Path root, String version) throws IOException {
+        if (!version.matches("[0-9]+[.][0-9]+[.][0-9]+")) throw new IOException("Invalid saved Plexus build");
+        Path cache = root.resolve("libraries/dev/plexusmodloader/.installers");
+        Files.createDirectories(cache);
+        if (BASELINE.version().equals(version)) return load(cache, BASELINE, true);
+        Path metadata = cache.resolve("release-v" + version + ".json");
+        for (Path candidate : List.of(metadata, cache.resolve("last-verified-release.json"))) {
+            try {
+                var saved = asset(VerifiedDownloads.parse(candidate));
+                if (version.equals(saved.version())) return load(cache, saved, false);
+            } catch (IOException | RuntimeException ignored) { /* Try the exact upstream tag. */ }
+        }
+        Path partial = Files.createTempFile(cache, "release-", ".json");
+        try {
+            PlexusFiles.download(LATEST.resolve("tags/v" + version), partial);
+            var saved = asset(VerifiedDownloads.parse(partial));
+            if (!version.equals(saved.version())) throw new IOException("Plexus backup release tag mismatch");
+            var result = load(cache, saved, true);
+            PlexusFiles.move(partial, metadata);
+            return result;
+        } catch (RuntimeException e) {
+            throw new IOException("Invalid metadata for saved Plexus build " + version, e);
+        } finally { Files.deleteIfExists(partial); }
+    }
+
     static Asset asset(JsonObject release) throws IOException {
         String tag = release.get("tag_name").getAsString();
         if (!tag.matches("v[0-9]+\\.[0-9]+\\.[0-9]+") || release.get("prerelease").getAsBoolean()
@@ -135,6 +160,17 @@ final class PlexusReleases {
     }
 
     static void extract(Release release, Path libraryRoot) throws IOException {
+        extract(release, libraryRoot, false);
+    }
+
+    static void extract(Release release, Path libraryRoot, boolean restoring) throws IOException {
+        if (restoring) for (var library : release.libraries()) {
+            Path target = libraryRoot.resolve(library.path());
+            if (Files.exists(target, java.nio.file.LinkOption.NOFOLLOW_LINKS)
+                    && (Files.isSymbolicLink(target) || !matches(library, target))) {
+                throw new IOException("Conflicting Plexus library: " + target);
+            }
+        }
         try (var zip = new ZipFile(release.bundle().toFile())) {
             for (var library : release.libraries()) {
                 Path target = libraryRoot.resolve(library.path());

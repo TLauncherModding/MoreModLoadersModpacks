@@ -65,6 +65,43 @@ final class FeatureCreepInstallTest {
                         "exact download URL for " + coordinate);
             }
             check(seen.equals(firstParty.keySet()), "all first-party artifacts are present");
+
+            // Native backups carry the saved JSON and settings but omit the client JAR and shared libraries.
+            String selectedGame = "26.4.2";
+            String restoredId = "restored";
+            Path fresh = root.resolve("backup-target");
+            Path restored = Files.createDirectories(fresh.resolve("versions").resolve(restoredId));
+            Path metadata = restored.resolve(restoredId + ".json");
+            Path client = restored.resolve(restoredId + ".jar");
+            var original = profile.deepCopy();
+            original.addProperty("id", restoredId);
+            original.addProperty("inheritsFrom", selectedGame);
+            String saved = "\n" + original + "\n";
+            Files.writeString(metadata, saved);
+            Path settings = Files.writeString(restored.resolve("options.txt"), "archived settings");
+            var newer = new FeatureCreepVersions.Asset<>(selectedGame, "20", asset.value());
+            FeatureCreepInstall.ReleaseSource releases = () -> List.of(newer, asset);
+            FeatureCreepInstall.RuntimePreparer preparer = (stage, profileId, minecraft, selected) -> {
+                check(selectedGame.equals(minecraft) && asset.equals(selected), "restored exact saved bundle and ESR");
+                return FeatureCreepRuntime.prepare(stage, profileId, minecraft, selected,
+                        (uri, target) -> Files.write(target, uri.toString().equals(bundleUrl) ? bundle : dependency));
+            };
+            FeatureCreepInstall.ensure(fresh, restoredId, selectedGame, releases, preparer, true);
+            check(Arrays.equals(bundle, Files.readAllBytes(client)), "restored omitted client JAR");
+            check(Files.isRegularFile(fresh.resolve(
+                    "libraries/com/asbestosstar/featurecreepmc-26.4.1/12.4/featurecreepmc-26.4.1-12.4.jar")),
+                    "restored omitted bundle library");
+            check(saved.equals(Files.readString(metadata)) && "archived settings".equals(Files.readString(settings)),
+                    "preserved restored metadata and settings");
+            Files.writeString(client, "conflicting client");
+            try {
+                FeatureCreepInstall.ensure(fresh, restoredId, selectedGame, releases, preparer, true);
+                throw new AssertionError("restore accepted a conflicting client");
+            } catch (java.io.IOException expected) {
+                check(expected.getMessage().startsWith("Conflicting FeatureCreep runtime"), "reported client collision");
+            }
+            check("conflicting client".equals(Files.readString(client)) && saved.equals(Files.readString(metadata)),
+                    "preserved existing files on runtime collision");
             try (var paths = Files.list(root)) {
                 check(paths.noneMatch(path -> path.getFileName().toString().startsWith(".featurecreep-")),
                         "staging directory cleaned up");

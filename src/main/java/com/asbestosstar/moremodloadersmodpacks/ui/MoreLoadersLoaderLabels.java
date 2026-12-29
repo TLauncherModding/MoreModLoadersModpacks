@@ -16,6 +16,8 @@ public final class MoreLoadersLoaderLabels {
 
     public static String label(Object value) {
         if (!(value instanceof NameIdDTO loader)) return null;
+        var provider = com.asbestosstar.moremodloadersmodpacks.api.LoaderRegistry.find(loader.getName());
+        if (provider != null) return provider.label();
         var lite = LiteLoaderProfiles.loader(loader.getName());
         if (lite != null) return lite.label;
         var legacy = LegacyRecipes.loader(loader.getName());

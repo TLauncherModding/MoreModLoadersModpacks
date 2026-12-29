@@ -56,6 +56,71 @@ public final class PlexusProfiles {
         } finally { Files.deleteIfExists(partial); }
     }
 
+    public static synchronized boolean restoreBackup(Path root, String game, JsonObject saved) throws IOException {
+        if (!validGame(game) || !game.equals(VerifiedDownloads.string(saved, "inheritsFrom"))) {
+            throw new IOException("Invalid Minecraft version in Plexus backup: " + game);
+        }
+        var args = VerifiedDownloads.object(saved, "arguments").getAsJsonArray("jvm");
+        String build = null;
+        for (var entry : args) {
+            if (!entry.isJsonPrimitive() || !entry.getAsString().startsWith("-javaagent:")) continue;
+            String option = entry.getAsString().replace('\\', '/');
+            var match = java.util.regex.Pattern.compile("/dev/plexusmodloader/[^/]+/([0-9]+[.][0-9]+[.][0-9]+)/[^/]+[.]jar$").matcher(option);
+            if (!match.find()) continue;
+            if (build != null) throw new IOException("Multiple Plexus backup agents");
+            build = match.group(1);
+        }
+        if (build == null) throw new IOException("Missing Plexus backup agent build");
+        var release = PlexusReleases.exact(root, build);
+        if (!release.games().contains(game) || !release.main().equals(VerifiedDownloads.string(saved, "mainClass"))) {
+            throw new IOException("Plexus backup does not match build " + build + " for " + game);
+        }
+        for (var library : release.libraries()) requireLibrary(saved, library.name(), library.path(), library.sha1(), library.size());
+        Path libraries = root.resolve("libraries");
+        boolean changed = relocate(args, "-javaagent:", release.agent().path(), libraries);
+        if (ClientGameRemap.isObfuscated(game)) {
+            var remapped = ClientGameRemap.prepare(new VerifiedDownloads(PlexusFiles::download), root, game, ignored -> {});
+            requireLibrary(saved, remapped.libraryName(), remapped.libraryPath(), remapped.jar().sha1(), remapped.jar().size());
+            changed |= relocate(args, "-Dplexus.gameJar=", remapped.libraryPath(), libraries);
+        }
+        PlexusReleases.extract(release, libraries, true);
+        return changed;
+    }
+
+    private static void requireLibrary(JsonObject profile, String name, String path, String sha1, long size) throws IOException {
+        int matches = 0;
+        for (var entry : profile.getAsJsonArray("libraries")) {
+            var library = entry.getAsJsonObject();
+            if (!name.equals(VerifiedDownloads.string(library, "name"))) continue;
+            var artifact = VerifiedDownloads.object(VerifiedDownloads.object(library, "downloads"), "artifact");
+            if (!path.equals(VerifiedDownloads.string(artifact, "path"))
+                    || !sha1.equals(VerifiedDownloads.string(artifact, "sha1")) || size != artifact.get("size").getAsLong()) {
+                throw new IOException("Plexus backup library mismatch: " + name);
+            }
+            matches++;
+        }
+        if (matches != 1) throw new IOException("Missing or duplicate Plexus backup library: " + name);
+    }
+
+    static boolean relocate(JsonArray args, String prefix, String path, Path libraries) throws IOException {
+        int found = -1;
+        for (int i = 0; i < args.size(); i++) {
+            var option = args.get(i);
+            if (!option.isJsonPrimitive() || !option.getAsString().startsWith(prefix)) continue;
+            if (!option.getAsString().replace('\\', '/').endsWith("/" + path)) {
+                if (prefix.equals("-javaagent:")) continue;
+                throw new IOException("Unexpected Plexus backup option: " + prefix);
+            }
+            if (found != -1) throw new IOException("Duplicate Plexus backup option: " + prefix);
+            found = i;
+        }
+        if (found == -1) throw new IOException("Missing Plexus backup option: " + prefix);
+        String value = prefix + libraries.resolve(path);
+        if (value.equals(args.get(found).getAsString())) return false;
+        args.set(found, new com.google.gson.JsonPrimitive(value));
+        return true;
+    }
+
     private static JsonObject prepare(Path root, String id, String game) throws IOException {
         if (!validGame(game)) throw new IOException("Invalid Minecraft version for Plexus: " + game);
         root = root.toAbsolutePath().normalize();

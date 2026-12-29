@@ -16,11 +16,13 @@ public final class LegacyLaunch {
     public static Collection<File> classPath(CompleteVersion version, Path root, Collection<File> original)
             throws IOException {
         LegacyRecipes.Loader loader = null;
+        String savedGame = null;
         if (version.isModpack()) {
             if (version.getModpack().getVersion() instanceof ModpackVersionDTO metadata
                     && metadata.getMinecraftVersionTypes() != null) {
                 var build = metadata.getMinecraftVersionName();
                 var game = metadata.getGameVersionDTO();
+                savedGame = game == null ? null : game.getName();
                 for (var type : metadata.getMinecraftVersionTypes()) {
                     if (type == null) continue;
                     var candidate = LegacyRecipes.instanceLoader(type.getName(), type.getId(),
@@ -45,10 +47,9 @@ public final class LegacyLaunch {
         Path vanilla = entries.get(client).toPath();
         String fileName = vanilla.getFileName().toString();
         String game = version.isModpack()
-                ? (fileName.endsWith(".jar") ? fileName.substring(0, fileName.length() - 4) : "")
+                ? savedGame
                 : LegacyRecipes.sharedGame(loader, version.getID());
-        boolean expectedName = fileName.equals(game + ".jar")
-                || (!version.isModpack() && fileName.equals(version.getID() + ".jar"));
+        boolean expectedName = expectedClient(fileName, game, version.getID());
         if (!LegacyRecipes.supports(loader, game) || !expectedName || !Files.isRegularFile(vanilla)) {
             throw new IOException("Missing or unsupported inherited game JAR for " + version.getID() + ": " + vanilla);
         }
@@ -59,5 +60,8 @@ public final class LegacyLaunch {
         LegacyRuntime.install(cache.resolve("archives"), recipe, vanilla, output);
         entries.set(client, output.toFile());
         return entries;
+    }
+    static boolean expectedClient(String fileName, String game, String id) {
+        return game != null && (fileName.equals(game + ".jar") || fileName.equals(id + ".jar"));
     }
 }

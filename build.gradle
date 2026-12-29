@@ -133,3 +133,15 @@ tasks.named('test') {
     failOnNoDiscoveredTests = false
     dependsOn 'testFeatureCreepVersions', 'testRiftProfiles', 'testNilLoaderRuntime', 'testM3LProfiles', 'testPlexusProfiles', 'testWLoaderRuntime', 'testLegacyJarOverlay', 'testOsirusProfiles', 'testExtraVersionRows', 'testLiteLoaderProfiles'
 }
+
+tasks.register('testBackupProfiles', JavaExec) {
+    group = 'verification'
+    description = 'Checks native backup profile preservation and import validation offline.'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.asbestosstar.moremodloadersmodpacks.backup.BackupProfilesTest'
+}
+
+tasks.named('test') {
+    dependsOn 'testBackupProfiles'
+}

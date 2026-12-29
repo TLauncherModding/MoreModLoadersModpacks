@@ -13,6 +13,9 @@ import com.asbestosstar.moremodloadersmodpacks.featurecreep.FeatureCreepVersions
 import com.asbestosstar.moremodloadersmodpacks.nilloader.NilLoaderProfiles;
 import com.asbestosstar.moremodloadersmodpacks.rift.RiftProfiles;
 import com.asbestosstar.moremodloadersmodpacks.rift.RiftVersions;
+import com.asbestosstar.moremodloadersmodpacks.api.LoaderRegistry;
+import com.asbestosstar.moremodloadersmodpacks.api.RegisteredProfiles;
+import com.asbestosstar.moremodloadersmodpacks.modern.ModernLoaderProfiles;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.IOException;
@@ -146,7 +149,7 @@ public abstract class MoreLoadersVersionComboBoxMixin {
             moreloaders$add(additions, moreloaders$descriptor(NilLoaderProfiles.sharedVersionId(game)));
         }
         moreloaders$queueCatalog(generation, rows.merge(stock, additions, stock.get(1), requested), initialSelection);
-        var plexus = CompletableFuture.supplyAsync(() -> {
+        var plexus = CompletableFuture.<List<VersionSyncInfo>>supplyAsync(() -> {
             var discovered = new ArrayList<VersionSyncInfo>();
             try {
                 var supported = new HashSet<>(PlexusProfiles.catalog(MinecraftUtil.buildWorkingPath()).games());
@@ -159,7 +162,7 @@ public abstract class MoreLoadersVersionComboBoxMixin {
             return discovered;
         });
         var ids = catalog.stream().filter(FeatureCreepVersions::supportsMinecraft).toList();
-        var featureCreep = CompletableFuture.supplyAsync(() -> {
+        var featureCreep = CompletableFuture.<List<VersionSyncInfo>>supplyAsync(() -> {
             var discovered = new ArrayList<VersionSyncInfo>();
             if (ids.isEmpty()) return discovered;
             try {
@@ -171,15 +174,52 @@ public abstract class MoreLoadersVersionComboBoxMixin {
             }
             return discovered;
         });
-        plexus.thenCombine(featureCreep, (plexusRows, featureCreepRows) -> {
-            if (generation == moreloaders$generation.get() && (!plexusRows.isEmpty() || !featureCreepRows.isEmpty())) {
-                var all = new ArrayList<>(additions);
-                all.addAll(plexusRows);
-                all.addAll(featureCreepRows);
-                moreloaders$queueCatalog(generation, rows.merge(stock, all, stock.get(1), requested), initialSelection);
-            }
-            return null;
-        });
+        var discoveries = new ArrayList<CompletableFuture<List<VersionSyncInfo>>>();
+        discoveries.add(plexus);
+        discoveries.add(featureCreep);
+        for (var loader : ModernLoaderProfiles.Loader.values()) {
+            discoveries.add(CompletableFuture.supplyAsync(() -> {
+                try {
+                    var supported = new HashSet<>(ModernLoaderProfiles.supportedGames(loader));
+                    var stockIds = new HashSet<>(catalog);
+                    return vanilla.stream().filter(supported::contains)
+                            .filter(game -> !stockIds.contains(loader.label() + " " + game))
+                            .map(game -> new VersionSyncInfo(null, moreloaders$descriptor(loader.sharedId(game)))).toList();
+                } catch (IOException | RuntimeException e) {
+                    U.log("Could not list " + loader.label() + " versions", e);
+                    return List.of();
+                }
+            }));
+        }
+        for (var loader : LoaderRegistry.registeredLoaders()) {
+            discoveries.add(CompletableFuture.supplyAsync(() -> {
+                try {
+                    return RegisteredProfiles.discover(loader, vanilla).stream()
+                            .map(game -> new VersionSyncInfo(null,
+                                    moreloaders$descriptor(RegisteredProfiles.sharedId(loader, game.minecraft())))).toList();
+                } catch (IOException | RuntimeException e) {
+                    U.log("Could not list " + loader.id() + " versions", e);
+                    return List.of();
+                }
+            }));
+        }
+        // Publish each completed source without waiting for an unrelated slow provider.
+        var discoveredRows = new java.util.LinkedHashMap<Integer, List<VersionSyncInfo>>();
+        for (int i = 0; i < discoveries.size(); i++) {
+            int order = i;
+            discoveries.get(i).thenAcceptAsync(found -> {
+                if (found.isEmpty()) return;
+                synchronized (discoveredRows) {
+                    if (generation != moreloaders$generation.get()) return;
+                    discoveredRows.put(order, found);
+                    var all = new ArrayList<>(additions);
+                    for (int source = 0; source < discoveries.size(); source++) {
+                        all.addAll(discoveredRows.getOrDefault(source, List.of()));
+                    }
+                    moreloaders$queueCatalog(generation, rows.merge(stock, all, stock.get(1), requested), initialSelection);
+                }
+            });
+        }
     }
 
     @Unique
@@ -285,6 +325,17 @@ public abstract class MoreLoadersVersionComboBoxMixin {
         VersionSyncInfo selected = getVersion();
         String id = selected == null ? null : selected.getID();
         if (id == null) return;
+        var external = RegisteredProfiles.identify(id);
+        ModernLoaderProfiles.Loader modern = null;
+        String modernGame = null;
+        for (var loader : ModernLoaderProfiles.Loader.values()) {
+            modernGame = loader.sharedGame(id);
+            if (modernGame != null) {
+                modern = loader;
+                break;
+            }
+        }
+        boolean builtInLegacy = external == null && modern == null;
         boolean alternate = OsirusProfiles.UNOBFUSCATED.equals(id);
         boolean osirus = id.startsWith(OsirusProfiles.PREFIX) && OsirusProfiles.supports(id.substring(OsirusProfiles.PREFIX.length()));
         var lite = LiteLoaderProfiles.sharedLoader(id);
@@ -294,14 +345,16 @@ public abstract class MoreLoadersVersionComboBoxMixin {
         boolean nil = id.startsWith(NilLoaderProfiles.PREFIX);
         boolean wloader = id.startsWith(WLoaderProfiles.PREFIX);
         boolean plexus = id.startsWith(PlexusProfiles.PREFIX);
-        if (!alternate && !osirus && lite == null && legacy == null && !m3l && !rift && !nil && !wloader && !plexus && !id.startsWith(FeatureCreepInstall.PREFIX)) return;
+        if (builtInLegacy && !alternate && !osirus && lite == null && legacy == null && !m3l && !rift && !nil && !wloader && !plexus && !id.startsWith(FeatureCreepInstall.PREFIX)) return;
         String prefix = osirus ? OsirusProfiles.PREFIX : rift ? RiftVersions.PREFIX : nil ? NilLoaderProfiles.PREFIX : wloader ? WLoaderProfiles.PREFIX : plexus ? PlexusProfiles.PREFIX : FeatureCreepInstall.PREFIX;
-        String game = alternate ? id : lite != null ? LiteLoaderProfiles.sharedGame(lite, id) : legacy != null ? LegacyRecipes.sharedGame(legacy, id) : m3l ? M3LProfiles.GAME : id.substring(prefix.length());
-        if (!alternate && !osirus && lite == null && legacy == null && !m3l && !(rift ? RiftVersions.supportsMinecraft(game) : nil ? NilLoaderProfiles.supportsMinecraft(game)
+        String game = !builtInLegacy ? null : alternate ? id : lite != null ? LiteLoaderProfiles.sharedGame(lite, id) : legacy != null ? LegacyRecipes.sharedGame(legacy, id) : m3l ? M3LProfiles.GAME : id.substring(prefix.length());
+        if (builtInLegacy && !alternate && !osirus && lite == null && legacy == null && !m3l && !(rift ? RiftVersions.supportsMinecraft(game) : nil ? NilLoaderProfiles.supportsMinecraft(game)
                 : wloader ? WLoaderProfiles.supportsMinecraft(game) : plexus ? PlexusProfiles.validGame(game) : FeatureCreepVersions.supportsMinecraft(game))) return;
         try {
             var root = MinecraftUtil.getWorkingDirectory().toPath();
-            if (alternate || osirus) OsirusProfiles.ensureSharedProfile(root, game, osirus);
+            if (external != null) RegisteredProfiles.ensureSharedProfile(root, external, id);
+            else if (modern != null) ModernLoaderProfiles.ensureSharedProfile(root, modern, modernGame, id);
+            else if (alternate || osirus) OsirusProfiles.ensureSharedProfile(root, game, osirus);
             else if (lite != null) LiteLoaderProfiles.ensureSharedProfile(root, lite, game);
             else if (legacy != null) LegacyProfiles.ensureSharedProfile(root, legacy, game);
             else if (m3l) M3LProfiles.ensureSharedProfile(root, game);

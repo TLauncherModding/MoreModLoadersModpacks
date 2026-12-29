@@ -10,6 +10,8 @@ import com.asbestosstar.moremodloadersmodpacks.plexus.PlexusProfiles;
 import com.asbestosstar.moremodloadersmodpacks.rift.RiftVersions;
 import com.asbestosstar.moremodloadersmodpacks.wloader.WLoaderProfiles;
 import java.util.List;
+import com.asbestosstar.moremodloadersmodpacks.modern.ModernLoaderProfiles;
+import com.asbestosstar.moremodloadersmodpacks.api.RegisteredProfiles;
 
 /** Presentation of shared profiles; the profile IDs themselves are never rewritten. */
 public final class SharedVersionNames {
@@ -30,6 +32,12 @@ public final class SharedVersionNames {
 
     public static Name identify(String id) {
         if (id == null) return null;
+        var external = RegisteredProfiles.identify(id);
+        if (external != null) return new Name(external.loader().label(), external.game());
+        for (var loader : ModernLoaderProfiles.Loader.values()) {
+            String game = loader.sharedGame(id);
+            if (game != null) return new Name(loader.label(), game);
+        }
         if (OsirusProfiles.UNOBFUSCATED.equals(id)) return new Name("", id);
         if (M3LProfiles.SHARED_ID.equals(id)) return new Name("M3L", M3LProfiles.GAME);
         var lite = LiteLoaderProfiles.sharedLoader(id);

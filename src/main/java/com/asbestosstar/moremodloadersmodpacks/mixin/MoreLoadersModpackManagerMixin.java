@@ -26,6 +26,20 @@ import org.tlauncher.tlauncher.managers.ModpackManager;
 public abstract class MoreLoadersModpackManagerMixin {
     @Shadow private Gson gson;
 
+    @Redirect(method = "lambda$installModPack$5", at = @At(value = "INVOKE", target =
+            "Lorg/tlauncher/util/FileUtil;readFile(Ljava/io/File;)Ljava/lang/String;"), require = 1)
+    private String moreloaders$restoreBackup(java.io.File metadata) throws IOException {
+        var versions = org.tlauncher.util.FileUtil.getRelative("versions");
+        var path = metadata.toPath();
+        String id = com.asbestosstar.moremodloadersmodpacks.backup.BackupProfiles.profileId(versions, path);
+        String original = org.tlauncher.util.FileUtil.readFile(metadata);
+        var version = gson.fromJson(original, CompleteVersion.class);
+        if (version == null || version.getModpack() == null || !id.equals(version.getID())) {
+            throw new IOException("Invalid modpack backup profile: " + id);
+        }
+        return com.asbestosstar.moremodloadersmodpacks.backup.BackupProfiles.restore(versions, path, original);
+    }
+
     @Redirect(method = "createModpack", at = @At(value = "INVOKE", target =
             "Lorg/tlauncher/tlauncher/managers/ModpackManager;getCompleteVersionByMinecraftVersionTypeAndId(" +
             "Lorg/tlauncher/modpack/domain/client/share/NameIdDTO;" +
@@ -39,6 +53,17 @@ public abstract class MoreLoadersModpackManagerMixin {
             throws IOException {
         var metadata = (org.tlauncher.modpack.domain.client.version.ModpackVersionDTO) modpack.getVersion();
         String game = metadata.getGameVersionDTO() == null ? null : metadata.getGameVersionDTO().getName();
+        var provider = com.asbestosstar.moremodloadersmodpacks.api.LoaderRegistry.find(type.getName());
+        if (provider != null) {
+            var profile = com.asbestosstar.moremodloadersmodpacks.api.RegisteredProfiles.instanceProfile(
+                    org.tlauncher.util.MinecraftUtil.buildWorkingPath(), instanceName, provider, game,
+                    version == null ? null : version.getName());
+            try {
+                return gson.fromJson(profile, CompleteVersion.class);
+            } catch (JsonParseException e) {
+                throw new IOException("Invalid profile from " + provider.id(), e);
+            }
+        }
         var lite = LiteLoaderProfiles.loader(type.getName());
         var legacy = LegacyRecipes.instanceLoader(type.getName(), type.getId(), version == null ? null : version.getId(), game);
         boolean m3l = M3LProfiles.LOADER_ID.equals(type.getName());
